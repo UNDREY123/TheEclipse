@@ -1,0 +1,14 @@
+#pragma once
+#include <unordered_map>
+#include <string>
+#include <SFML/Graphics.hpp>
+
+
+class CollisionController {
+private:
+	std::unordered_map<std::string, std::unordered_map<std::string, sf::FloatRect>> objectsList;
+public:
+	virtual ~CollisionController();	
+	std::unordered_map<std::string, sf::FloatRect> getTypeHitBoxes(std::string type);
+	void addObject(std::string obj_type, std::string obj_name, sf::FloatRect obj_hitbox);
+};
