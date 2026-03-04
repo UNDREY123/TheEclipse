@@ -59,7 +59,7 @@ public:
   sf::Vector2f getSize() const;
   sf::Vector2f getPosition() const;
   sf::Vector2f getVelocity() const;
-  sf::Sprite getSprite() const;
+  sf::Sprite& getSprite();
   Direction getDirection() const;
   sf::RectangleShape getHitbox();
   CollisionController* getCollisionController();

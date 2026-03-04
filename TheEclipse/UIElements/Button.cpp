@@ -5,7 +5,7 @@ bool Button::IsCursorCollision(sf::Vector2f cursor_pos) {
 
 }
 
-sf::Sprite Button::GetSprite() {
+sf::Sprite& Button::GetSprite() {
 	return sprite;
 }
 

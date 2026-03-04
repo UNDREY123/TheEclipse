@@ -79,7 +79,7 @@ sf::Vector2f Character::getVelocity() const {
 	return m_velocity;
 }
 
-sf::Sprite Character::getSprite() const {
+sf::Sprite& Character::getSprite() {
 	return m_sprite;
 }
 

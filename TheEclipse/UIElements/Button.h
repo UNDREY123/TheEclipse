@@ -23,7 +23,7 @@ public:
 	bool IsCursorCollision(sf::Vector2f cursor_pos);
 	bool GetIsChosen();
 
-	sf::Sprite GetSprite();
+	sf::Sprite& GetSprite();
 	std::string GetName();
 
 	std::function<void()> onClick;

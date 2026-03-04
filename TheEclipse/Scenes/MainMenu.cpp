@@ -10,18 +10,21 @@ void MainMenu::MainMenuLoop() {
 	sf::VideoMode desktopMode = sf::VideoMode::getDesktopMode();
 	sf::RenderWindow window(desktopMode, "TheEclipse", sf::State::Fullscreen);
 
-	textures::setTextures();
+
 	sf::Vector2u windowSize = window.getSize();
 
 
 	sf::Sprite game_logo(textures::game_logo);
 	game_logo.setPosition(sf::Vector2f((windowSize.x - game_logo.getScale().x)/3.5, (windowSize.y - game_logo.getScale().y) / 60));
 
+	AddDrawable(&game_logo);
+
 	AddButton(textures::new_game_button, textures::new_game_button_selected, sf::Vector2f(windowSize.x/2.75, windowSize.y/1.7), "NewGame");
 	AddButton(textures::exit_button, textures::exit_button_selected, sf::Vector2f(windowSize.x / 2.75, windowSize.y / 1.5), "NewGame");
 
-	buttons[0]->onClick = [&window]() {
+	buttons[0]->onClick = [&window,this]() {
 		MainGame main_game;
+		SceneTransitionAnimationBefore(window);
 		window.clear();
 		main_game.GameLoop(window);
 	};
@@ -62,9 +65,6 @@ void MainMenu::MainMenuLoop() {
 			else tmp->SetNonChosen();
 		}
 
-		window.draw(game_logo);
-		for (Button* tmp : buttons) window.draw(tmp->GetSprite());
-		
-		window.display();
+		DrawWindow(window);
 	}
 }

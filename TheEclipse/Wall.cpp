@@ -14,9 +14,9 @@ sf::Vector2f Wall::getPosition() const {
 	return m_pos;
 };
 
-sf::Sprite Wall::getSprite() const {
+sf::Sprite& Wall::getSprite() {
 	return m_sprite;
-};
+}
 
 void Wall::setSpritePosition() {
 	m_sprite.setPosition(m_pos);

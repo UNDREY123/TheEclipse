@@ -16,6 +16,6 @@ public:
 	void setSpritePosition();
 
 	sf::Vector2f getPosition() const;
-	sf::Sprite getSprite() const;
+	sf::Sprite& getSprite();
 	
 };

@@ -12,14 +12,19 @@
 
 void MainGame::GameLoop(sf::RenderWindow& window) {
 
+    sf::Vector2u windowSize = window.getSize();
+
     sf::CircleShape shape(400.f);
     shape.setFillColor(sf::Color::White);
+    AddDrawable(&shape);
 
     sf::RectangleShape shape1(sf::Vector2f(400.f, 400.f));
     shape1.setFillColor(sf::Color::White);
+    AddDrawable(&shape1);
 
     sf::RectangleShape shape2(sf::Vector2f(400.f, 200.f));
     shape2.setFillColor(sf::Color::White);
+    AddDrawable(&shape2);
 
 
     CollisionController* collisionController = new CollisionController();
@@ -27,8 +32,12 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
     Player* player = new Player(textures::player_textures_down[0], 5,
         sf::Vector2f(0, 0), 10, collisionController);
 
+    AddDrawable(&player->getSprite());
+
     Wall* wall1 = new Wall(textures::wall_400x400, sf::Vector2f(500.f, 500.f));
     Wall* wall2 = new Wall(textures::wall_400x400, sf::Vector2f(-500.f, 500.f));
+    AddDrawable(&wall1->getSprite());
+    AddDrawable(&wall2->getSprite());
 
     collisionController->addObject("wall", "wall1", wall1->getSprite().getGlobalBounds());
     collisionController->addObject("wall", "wall2", wall2->getSprite().getGlobalBounds());
@@ -36,6 +45,8 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
     Camera* camera = new Camera(player);
 
     sf::Clock clock;
+    
+    bool isAnimationShown = false;
     while (window.isOpen() && !toClose)
     {
         float time = clock.getElapsedTime().asMicroseconds();
@@ -58,9 +69,6 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
         window.clear(sf::Color::Black);
         camera->Update(time);
         window.setView(camera->getView());
-        window.draw(shape);
-        window.draw(shape1);
-        window.draw(player->getSprite());
 
         if (player->getPosition().x <= 400 && player->getPosition().x >= 0 && player->getPosition().y <= 200 && player->getPosition().y >= 0) {
             shape2.setFillColor(sf::Color(255, 255, 255, 100));
@@ -72,11 +80,14 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
         if (player->getState() == State::WALK && player->getDirection() == Direction::RIGHT) {
 
         }
-        window.draw(shape2);
-        window.draw(wall1->getSprite());
-        window.draw(wall2->getSprite());
+        if (!isAnimationShown) {
+            int step = player->getPosition().x - windowSize.x / 2;
+            SceneTransitionAnimationAfter(window, player->getPosition().x - windowSize.x/2);
+            isAnimationShown = true;
+        }
         //window.draw(player->getHitbox());
-        window.display();
+        DrawWindow(window);
+       
     }
     window.clear();
     window.setView(window.getDefaultView());
