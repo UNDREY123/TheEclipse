@@ -8,6 +8,7 @@ private:
 	std::vector<sf::Drawable*> drawables;
 public:
 	bool toClose = false;
+	bool isAfterAnimationNeeded = false;
 
 	std::vector<Button*> buttons;
 
@@ -20,8 +21,9 @@ public:
 	void AddButton(sf::Texture texture_button_non_chosen, sf::Texture texture_button_chosen, sf::Vector2f start_pos, std::string new_name);
 
 	void SceneTransitionAnimationBefore(sf::RenderWindow& window);
+	void SceneTransitionAnimationBefore(sf::RenderWindow& window, sf::Vector2f pos);
 	void SceneTransitionAnimationAfter(sf::RenderWindow& window);
-	void SceneTransitionAnimationAfter(sf::RenderWindow& window, int step);
+	void SceneTransitionAnimationAfter(sf::RenderWindow& window, sf::Vector2f pos);
 	void DrawWindow(sf::RenderWindow& window);
 	
 };

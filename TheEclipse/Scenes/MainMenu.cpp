@@ -24,13 +24,17 @@ void MainMenu::MainMenuLoop() {
 
 	buttons[0]->onClick = [&window,this]() {
 		MainGame main_game;
+		main_game.isAfterAnimationNeeded = true;
 		SceneTransitionAnimationBefore(window);
 		window.clear();
 		main_game.GameLoop(window);
+		isAfterAnimationNeeded = true;
 	};
 
-	buttons[1]->onClick = [&window]() {
+	buttons[1]->onClick = [&window, this]() {
+		SceneTransitionAnimationBefore(window);
 		window.close();
+		
 	};
 
 	sf::Clock clock;
@@ -64,7 +68,10 @@ void MainMenu::MainMenuLoop() {
 			if (tmp->IsCursorCollision(mousePos)) tmp->SetChosen();
 			else tmp->SetNonChosen();
 		}
-
+		if (isAfterAnimationNeeded) {
+			SceneTransitionAnimationAfter(window);
+			isAfterAnimationNeeded = false;
+		}
 		DrawWindow(window);
 	}
 }

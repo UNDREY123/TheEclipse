@@ -46,7 +46,6 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
 
     sf::Clock clock;
     
-    bool isAnimationShown = false;
     while (window.isOpen() && !toClose)
     {
         float time = clock.getElapsedTime().asMicroseconds();
@@ -80,15 +79,15 @@ void MainGame::GameLoop(sf::RenderWindow& window) {
         if (player->getState() == State::WALK && player->getDirection() == Direction::RIGHT) {
 
         }
-        if (!isAnimationShown) {
-            int step = player->getPosition().x - windowSize.x / 2;
-            SceneTransitionAnimationAfter(window, player->getPosition().x - windowSize.x/2);
-            isAnimationShown = true;
+        if (isAfterAnimationNeeded) {
+            SceneTransitionAnimationAfter(window, camera->getView().getCenter());
+            isAfterAnimationNeeded = false;
         }
         //window.draw(player->getHitbox());
         DrawWindow(window);
        
     }
+    SceneTransitionAnimationBefore(window, camera->getView().getCenter());
     window.clear();
     window.setView(window.getDefaultView());
 

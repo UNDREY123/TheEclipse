@@ -23,3 +23,7 @@ void Camera::Update(float time) {
 		view.setCenter(sf::Vector2f(view.getCenter().x, view.getCenter().y + (player->getPosition().y - view.getCenter().y) / 100));
 	}
 }
+
+sf::Vector2f Camera::getPosition() {
+	return m_pos;
+}

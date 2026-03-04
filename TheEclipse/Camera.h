@@ -14,8 +14,9 @@ public:
 
 	Camera(Player* player);
 
-	void setPosition(sf::Vector2f& pos);
+	void setPosition(sf::Vector2f& pos);	
 	void Update(float time);
 
 	sf::View getView();
+	sf::Vector2f getPosition();
 };

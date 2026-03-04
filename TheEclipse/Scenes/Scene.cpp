@@ -45,6 +45,36 @@ void Scene::SceneTransitionAnimationBefore(sf::RenderWindow& window) {
 	DeleteDrawable(drawables.size() - 1);
 }
 
+void Scene::SceneTransitionAnimationBefore(sf::RenderWindow& window, sf::Vector2f pos) {
+	sf::Vector2u windowSize = window.getSize();
+
+	float radius = windowSize.x;
+
+	sf::CircleShape shape(radius);
+	shape.setFillColor(sf::Color::Black);
+	shape.setOrigin(sf::Vector2f(radius, radius));
+	shape.setPosition(sf::Vector2f(pos.x, pos.y + windowSize.y*2));
+	shape.setOutlineThickness(20.f);
+
+	sf::Color darkOrange(180, 90, 0);
+	shape.setOutlineColor(darkOrange);
+
+	AddDrawable(&shape);
+	float speed = .75f;
+	sf::Clock clock;
+
+	while (shape.getPosition().y > 0) {
+		float time = clock.getElapsedTime().asMicroseconds();
+		clock.restart();
+		time /= 300;
+
+		window.clear();
+		shape.setPosition(sf::Vector2f(shape.getPosition().x, shape.getPosition().y - time * speed));
+		DrawWindow(window);
+	}
+	DeleteDrawable(drawables.size() - 1);
+}
+
 void Scene::SceneTransitionAnimationAfter(sf::RenderWindow& window) {
 	sf::Vector2u windowSize = window.getSize();
 
@@ -75,7 +105,7 @@ void Scene::SceneTransitionAnimationAfter(sf::RenderWindow& window) {
 	DeleteDrawable(drawables.size() - 1);
 }
 
-void Scene::SceneTransitionAnimationAfter(sf::RenderWindow& window, int step) {
+void Scene::SceneTransitionAnimationAfter(sf::RenderWindow& window, sf::Vector2f pos) {
 	sf::Vector2u windowSize = window.getSize();
 
 	float radius = windowSize.x;
@@ -83,7 +113,7 @@ void Scene::SceneTransitionAnimationAfter(sf::RenderWindow& window, int step) {
 	sf::CircleShape shape(radius);
 	shape.setFillColor(sf::Color::Black);
 	shape.setOrigin(sf::Vector2f(radius, radius));
-	shape.setPosition(sf::Vector2f(windowSize.x / 2 + step, 0));
+	shape.setPosition(sf::Vector2f(pos.x, pos.y + windowSize.y/2));
 	shape.setOutlineThickness(20.f);
 
 	sf::Color darkOrange(180, 90, 0);
