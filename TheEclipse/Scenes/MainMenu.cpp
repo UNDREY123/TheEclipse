@@ -15,12 +15,14 @@ void MainMenu::MainMenuLoop() {
 
 
 	sf::Sprite game_logo(textures::game_logo);
-	game_logo.setPosition(sf::Vector2f((windowSize.x - game_logo.getScale().x)/3.5, (windowSize.y - game_logo.getScale().y) / 60));
+	std::cout << textures::new_game_button.getSize().x <<"\n";
+	game_logo.setPosition(sf::Vector2f((windowSize.x - game_logo.getGlobalBounds().size.x)/2, (windowSize.y - game_logo.getGlobalBounds().size.y) / 10));
 
 	AddDrawable(&game_logo);
 
-	AddButton(textures::new_game_button, textures::new_game_button_selected, sf::Vector2f(windowSize.x/2.75, windowSize.y/1.7), "NewGame");
-	AddButton(textures::exit_button, textures::exit_button_selected, sf::Vector2f(windowSize.x / 2.75, windowSize.y / 1.5), "NewGame");
+	
+	AddButton(textures::new_game_button, textures::new_game_button_selected, sf::Vector2f((windowSize.x - textures::new_game_button.getSize().x) / 2, (windowSize.y - textures::new_game_button.getSize().y) / 1.58), "NewGame");
+	AddButton(textures::exit_button, textures::exit_button_selected, sf::Vector2f((windowSize.x - textures::exit_button.getSize().x) / 2, (windowSize.y - textures::new_game_button.getSize().y) / 1.58 + textures::exit_button.getSize().y*1.5), "Exit");
 
 	buttons[0]->onClick = [&window,this]() {
 		MainGame main_game;
@@ -32,13 +34,11 @@ void MainMenu::MainMenuLoop() {
 	};
 
 	buttons[1]->onClick = [&window, this]() {
-		SceneTransitionAnimationBefore(window);
-		window.close();
-		
+		toClose = true;		
 	};
 
 	sf::Clock clock;
-	while (window.isOpen())	{
+	while (window.isOpen() && !toClose)	{
 		window.clear();
 		float time = clock.getElapsedTime().asMicroseconds();
 		clock.restart();
@@ -50,7 +50,7 @@ void MainMenu::MainMenuLoop() {
 				window.close();
 			if (const sf::Event::KeyPressed* key = event->getIf<sf::Event::KeyPressed>()) {
 				if (key->code == sf::Keyboard::Key::Escape) {
-					window.close();
+					toClose = true;
 				}				
 			}
 			if (const sf::Event::MouseButtonPressed* button = event->getIf<sf::Event::MouseButtonPressed>()) {
@@ -74,4 +74,6 @@ void MainMenu::MainMenuLoop() {
 		}
 		DrawWindow(window);
 	}
+	SceneTransitionAnimationBefore(window);
+	window.close();
 }
