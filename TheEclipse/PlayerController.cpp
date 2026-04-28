@@ -1,4 +1,5 @@
 #include "PlayerController.h"
+#include <iostream>
 
 #include "Player.h"
 
@@ -43,6 +44,14 @@ void PlayerController::controllPlayer(Player* player, float time) {
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift)) {
     player->setState(State::RUN);
+  }
+  if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
+    std::vector<std::string> objects =
+        player->checkInteraction(player->getCollisionController(), "wall");
+    for (std::string obj : objects) {
+      std::cout << obj << ' ';
+    }
+    std::cout << '\n';
   }
 
   if (velocity.x > PLAYER_SPEED) velocity.x = PLAYER_SPEED;

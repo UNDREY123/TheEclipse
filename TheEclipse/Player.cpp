@@ -17,6 +17,43 @@ float Player::getSpeedReal() { return m_speed_real; };
 
 Player::~Player() {}
 
+std::vector<std::string> Player::checkInteraction(
+    CollisionController* collisionCtrl, std::string targetType) {
+  std::vector<std::string> collidedNames;
+
+  sf::FloatRect playerBounds = this->getSprite().getGlobalBounds();
+  sf::Vector2f pos = playerBounds.position;
+  sf::Vector2f size = {32.0f, 32.0f};
+
+  Direction direction = getDirection();
+  switch (direction) {
+    case Direction::UP:
+      pos.y -= size.y;
+      break;
+    case Direction::DOWN:
+      pos.y += playerBounds.size.y;
+      break;
+    case Direction::LEFT:
+      pos.x -= size.x;
+      break;
+    case Direction::RIGHT:
+      pos.x += playerBounds.size.x;
+      break;
+  }
+
+  sf::FloatRect sensorRect(pos, size);
+
+  auto targetObjects = collisionCtrl->getTypeHitBoxes(targetType);
+
+  for (const auto& [name, hitbox] : targetObjects) {
+    if (sensorRect.findIntersection(hitbox)) {
+      collidedNames.push_back(name);
+    }
+  }
+
+  return collidedNames;
+}
+
 void Player::Update(float time) {
   m_state = State::IDLE;
   m_controller->controllPlayer(this, time);
@@ -37,8 +74,7 @@ void Player::Update(float time) {
         if (delta_time >= 30 / getSpeedReal()) {
           m_current_frame += 1;
           delta_time = 0;
-          if (m_current_frame == getFramesCount())
-            m_current_frame = 0;
+          if (m_current_frame == getFramesCount()) m_current_frame = 0;
           setSprite(textures::player_textures_down[m_current_frame]);
         }
       }
@@ -93,8 +129,8 @@ void Player::Update(float time) {
   }
 
   setSpritePosition();
-  sf::Vector2f pos = sf::Vector2f(Character::getPosition().x+20,
-                                  Character::getPosition().y+10);
+  sf::Vector2f pos = sf::Vector2f(Character::getPosition().x + 20,
+                                  Character::getPosition().y + 10);
   setHitboxPosition(pos);
 }
 

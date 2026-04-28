@@ -5,6 +5,7 @@
 #include "Character.h"
 
 class PlayerController;
+class MainGame;
 
 enum class State { IDLE, WALK, RUN };
 
@@ -28,6 +29,8 @@ class Player : public Character {
   float getSpeedReal();
 
   void Update(float time) override;
+  std::vector<std::string> checkInteraction(CollisionController* collisionCtrl,
+                                            std::string targetType);
 
   void setState(State state);
   void setCurrentFrame(int current_frame);
