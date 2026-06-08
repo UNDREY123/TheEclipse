@@ -157,6 +157,7 @@
     <ClCompile Include="Wall.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FloatingText.h" />
     <ClInclude Include="Items.h" />
     <ClInclude Include="Scenes\BattleScene\BattleSceneItems.h" />
     <ClInclude Include="Scenes\BattleScene\BattleSceneEnemyCreator.h" />

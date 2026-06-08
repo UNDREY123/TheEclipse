@@ -6,6 +6,7 @@
 #include "../../UIElements/SkillButton.h"
 #include "../../UIElements/ItemButton.h"
 #include "BattleScenePlayer.h"
+#include "../../FloatingText.h"
 
 enum class MenuState {
     STATUS,
@@ -47,8 +48,14 @@ private:
     std::vector<SkillButton*> m_skill_buttons;
 
     std::vector<ItemButton*> m_items_buttons;
+
+    std::vector<FloatingText*> m_floating_texts;
+
+    sf::Text m_main_text;
+    sf::Sprite m_box;
 public:
-    BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player) : Scene("Битва!"), m_enemy_count(enemy_count), m_level(1), m_player(player) {
+    BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player) : Scene("Битва!"), m_enemy_count(enemy_count), m_level(1), m_player(player), 
+        m_main_text(fonts::pixel_font), m_box(textures::battle_box){
         switch (enemy_type) {
         case 1:
             m_enemy_type = BattleSceneEnemyType::SLIME;
@@ -81,6 +88,16 @@ public:
                 unit->setSpeedLeft(1000.f);
             }
         }
+
+        m_main_text.setFillColor(sf::Color::White);
+        m_main_text.setCharacterSize(24);
+
+        m_box.setOrigin(sf::Vector2f(m_box.getTexture().getSize().x / 2, m_box.getTexture().getSize().y / 2));
+        AddDrawableNEW(&m_box, RenderLayer::UI);
+    }
+
+    void SpawnFloatingText(sf::String value, sf::Vector2f pos, sf::Color color) {
+        m_floating_texts.push_back(new FloatingText(value, pos, color, fonts::pixel_font));
     }
 
     void AddBattleEnemy(BattleSceneEnemyCreator& creator) {
@@ -117,16 +134,25 @@ public:
                     player_attack *= m_player->getRealCritDMG();
                 }
                 enemy->TakeDamage(player_attack);
+
+                float damage_taken = player_attack - enemy->getRealDefence();
+                if (damage_taken < 1.f) damage_taken = 1.f;
+
+                this->SpawnFloatingText(std::to_wstring(static_cast<int>(damage_taken)), enemy->getMainSprite().getPosition(), sf::Color::Red);
+
+                PlayHitShakeAnimation(enemy);
                 EndActiveTurn();
             }
             else if (m_selected_skill) {
                 std::vector<BattleSceneCharacter*> allTargets = { enemy };
                 this->m_selected_skill->Apply(this->m_player, allTargets);
+                PlayHitShakeAnimation(enemy);
                 EndActiveTurn();
             }
             else {
                 std::vector<BattleSceneCharacter*> allTargets = { enemy };
                 this->m_selected_item->Apply(this->m_player, allTargets);
+                PlayHitShakeAnimation(enemy);
                 EndActiveTurn();
             }
 
@@ -139,7 +165,7 @@ public:
 
     bool GameLoop(sf::RenderWindow& window);
 
-    void UpdateEnemyPosition(sf::RenderWindow& window) {
+    void UpdateEnemyPosition() {
         int count = 0;
 
         ClearLayer(RenderLayer::ENEMIES);
@@ -149,7 +175,7 @@ public:
         if (m_battle_enemy_arr.empty()) return;
 
         m_enemy_count = static_cast<int>(m_battle_enemy_arr.size());
-        sf::Vector2u windowSize = window.getSize();
+        sf::Vector2u windowSize = (*m_window).getSize();
 
         for (BattleSceneEnemy* enemy : m_battle_enemy_arr) {
             if (enemy == nullptr || buttons[count] == nullptr) {
@@ -180,7 +206,7 @@ public:
         }
     }
 
-    void DeleteEnemy(BattleSceneEnemy* enemy, sf::RenderWindow& window) {
+    void DeleteEnemy(BattleSceneEnemy* enemy) {
         for (size_t i = 0; i < m_enemy_count; ++i) {
             if (m_battle_enemy_arr[i] == enemy) {
                 delete m_battle_enemy_arr[i];
@@ -191,13 +217,13 @@ public:
                     delete buttons[i];
                     buttons.erase(buttons.begin() + i);
                 }
-                UpdateEnemyPosition(window);
+                UpdateEnemyPosition();
                 break;
             }
         }
     }
 
-    void UpdateEnemiesStatus(sf::RenderWindow& window) {
+    void UpdateEnemiesStatus() {
         if (m_battle_enemy_arr.size() == 0) {
             toClose = true;
             return;
@@ -207,7 +233,7 @@ public:
             BattleSceneEnemy* enemy = m_battle_enemy_arr[i];
 
             if (enemy != nullptr && enemy->isDead()) {
-                DeleteEnemy(enemy, window);
+                DeleteEnemy(enemy);
             }
         }
     }
@@ -305,7 +331,7 @@ public:
         }
     }
 
-    void UpdateTurnQueue(sf::RenderWindow& window) {
+    void UpdateTurnQueue() {
 
         if (m_current_phase != BattlePhase::TICKING) return;
 
@@ -335,7 +361,7 @@ public:
 
                     if (dynamic_cast<BattleSceneEnemy*>(m_active_unit) != nullptr) {
                         m_current_phase = BattlePhase::ENEMY_TURN;
-                        ExecuteEnemyAI(dynamic_cast<BattleSceneEnemy*>(m_active_unit), window);
+                        ExecuteEnemyAI(dynamic_cast<BattleSceneEnemy*>(m_active_unit));
 
                     }
                     else {
@@ -366,7 +392,7 @@ public:
         }
     }
 
-    void ExecuteEnemyAI(BattleSceneEnemy* enemy, sf::RenderWindow& window) {
+    void ExecuteEnemyAI(BattleSceneEnemy* enemy) {
         if (enemy == nullptr || m_player == nullptr) {
             EndActiveTurn();
             return;
@@ -385,8 +411,13 @@ public:
         }
         m_player->TakeDamage(enemy_attack);
 
-        // camera->Shake(0.5s);
+        float damage_taken = enemy_attack - m_player->getRealDefence();
+        if (damage_taken < 1.f) damage_taken = 1.f;
+        this->SpawnFloatingText(std::to_wstring(static_cast<int>(damage_taken)), m_player->getMiniSprite().getPosition(), sf::Color::Red);
 
+        PlayEnemyAttackAnimation(enemy);
+        PlayHitShakeAnimation(m_player);
+        
         EndActiveTurn();
     }
 
@@ -397,7 +428,7 @@ public:
         }
     }
 
-    void CreateSkillsGrid(sf::RenderWindow& window, sf::Vector2f start) {
+    void CreateSkillsGrid(sf::Vector2f start) {
 
         for (SkillButton* btn : m_skill_buttons) {
             delete btn;
@@ -430,6 +461,13 @@ public:
                     this->m_selected_skill->Apply(this->m_player, allTargets);
 
                     for (BattleButton* btn : m_battle_buttons) btn->setIsPressed(false);
+
+                    if (skill->getTargetType() == TargetType::ALL) {
+                        for (BattleSceneEnemy* enemy : m_battle_enemy_arr) {
+                            PlayHitShakeAnimation(enemy);
+                        }
+                    }
+
                     this->EndActiveTurn();
 
                 }
@@ -447,7 +485,7 @@ public:
         }
     }
 
-    void CreateItemsGrid(sf::RenderWindow& window, sf::Vector2f start) {
+    void CreateItemsGrid(sf::Vector2f start) {
 
         for (ItemButton* btn : m_items_buttons) {
             delete btn;
@@ -480,6 +518,13 @@ public:
                     this->m_selected_item->Apply(this->m_player, allTargets);
 
                     for (BattleButton* btn : m_battle_buttons) btn->setIsPressed(false);
+
+                    if (item->getTargetType() == TargetType::ALL) {
+                        for (BattleSceneEnemy* enemy: m_battle_enemy_arr) {
+                            PlayHitShakeAnimation(enemy);
+                        }
+                    }
+
                     this->EndActiveTurn();
 
                 }
@@ -513,5 +558,180 @@ public:
                 else btn->setIsPressed(false);
             }
         }
+    }
+
+    void DrawEnemiesSelect(sf::Vector2f mousePos) {
+        for (size_t i = 0; i < m_battle_enemy_arr.size(); ++i) {
+            if (m_battle_enemy_arr[i] == nullptr || buttons[i] == nullptr) continue;
+
+            BattleSceneEnemy* enemy = m_battle_enemy_arr[i];
+            Button* tmp = buttons[i];
+
+            AddDrawableNEW(&enemy->getMainSprite(), RenderLayer::ENEMIES);
+            AddDrawableNEW(&tmp->GetSprite(), RenderLayer::CHARACTERS);
+
+            if (tmp->IsCursorCollision(mousePos)) {
+                tmp->SetChosen();
+
+                sf::String sfName(enemy->getName(), std::locale(""));
+
+                std::wstring wName = sfName.toWideString();
+
+                std::wstring rawStr = wName + L" [Ур. " + std::to_wstring(enemy->getLVL()) + L"]\n" +
+                    L"Здоровье: " + std::to_wstring(static_cast<int>(enemy->getRealHP())) +
+                    L" / " + std::to_wstring(static_cast<int>(enemy->getRealMaxHP()));
+
+                sf::String infoStr = rawStr;
+
+                sf::Vector2f enemyPos = enemy->getMainSprite().getPosition();
+                float enemyHeight = enemy->getMainSprite().getGlobalBounds().size.y;
+
+                tmp->UpdateInfoText(infoStr, enemyPos, enemyHeight);
+
+                AddDrawableNEW(&tmp->GetText(), RenderLayer::UI);
+            }
+            else {
+                tmp->SetNonChosen();
+                tmp->GetText().setString("");
+            }
+        }
+
+    }
+
+    void PlayHitShakeAnimation(BattleSceneCharacter* target) {
+        if (target == nullptr) return;
+
+        bool isPlayer = (dynamic_cast<BattleSceneEnemy*>(target) == nullptr);
+
+        sf::Sprite& activeSprite = isPlayer ? target->getMiniSprite() : target->getMainSprite();
+        RenderLayer targetLayer = isPlayer ? RenderLayer::UI : RenderLayer::ENEMIES;
+
+        ClearLayer(RenderLayer::UI);
+
+        if (!isPlayer) AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
+
+        sf::Vector2f originalPos = activeSprite.getPosition();
+
+        DeleteDrawableNEW(&activeSprite, targetLayer);
+
+        float totalDuration = 0.4f;
+        float shakeSpeed = 0.03f;
+        float shakeIntensity = 15.f;
+
+        sf::Clock animationClock;
+
+        for (Button* button : buttons) {
+            if (button != nullptr) {
+                DeleteDrawableNEW(&button->GetSprite(), RenderLayer::CHARACTERS);
+                DeleteDrawableNEW(&button->GetText(), RenderLayer::UI);
+            }
+        }
+
+        for (BattleButton* button : m_battle_buttons) {
+            if (button != nullptr) {
+                AddDrawableNEW(&button->GetText(), RenderLayer::UI);
+            }
+        }
+
+        while (animationClock.getElapsedTime().asSeconds() < totalDuration) {
+
+            (*m_window).clear(sf::Color::Black);
+            PrintPlayerHPMP();
+            float elapsed = animationClock.getElapsedTime().asSeconds();
+
+            float offsetX = std::sin(elapsed * (1.f / shakeSpeed)) * shakeIntensity;
+
+            activeSprite.setPosition(sf::Vector2f(originalPos.x + offsetX, originalPos.y));
+
+            DrawWindowNEW((*m_window));
+
+            (*m_window).draw(activeSprite);
+            for (std::vector<FloatingText*>::iterator it = m_floating_texts.begin(); it != m_floating_texts.end(); ) {
+                if ((*it)->Update(elapsed)) {
+                    (*m_window).draw((*it)->GetText());
+                    ++it;
+                }
+                else {
+                    delete* it;
+                    it = m_floating_texts.erase(it);
+                }
+            }
+            (*m_window).display();
+        }
+
+        activeSprite.setPosition(originalPos);
+        AddDrawableNEW(&activeSprite, targetLayer);
+    }
+
+    void PlayEnemyAttackAnimation(BattleSceneCharacter* attacker) {
+        if (attacker == nullptr) return;
+
+        sf::Sprite& activeSprite = attacker->getMainSprite();
+
+        sf::Vector2f originalPos = activeSprite.getPosition();
+
+        float totalDuration = 0.5f;
+        float attackDistance = 45.f;
+        sf::Clock animationClock;
+
+        ClearLayer(RenderLayer::UI);
+        DeleteDrawableNEW(&activeSprite, RenderLayer::ENEMIES);        
+
+        AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
+
+        for (BattleButton* button : m_battle_buttons) {
+            if (button != nullptr) {
+                AddDrawableNEW(&button->GetText(), RenderLayer::UI);
+            }
+        }
+
+        while (animationClock.getElapsedTime().asSeconds() < totalDuration) {
+
+            (*m_window).clear(sf::Color::Black);
+            PrintPlayerHPMP();
+            float progress = animationClock.getElapsedTime().asSeconds() / totalDuration;
+            float elapsed = animationClock.getElapsedTime().asSeconds();
+            float offsetY = std::sin(progress * 3.14159f) * attackDistance;
+
+            activeSprite.setPosition(sf::Vector2f(originalPos.x, originalPos.y + offsetY));            
+
+            DrawWindowNEW((*m_window));
+            (*m_window).draw(activeSprite);
+
+            for (std::vector<FloatingText*>::iterator it = m_floating_texts.begin(); it != m_floating_texts.end(); ) {
+                if ((*it)->Update(elapsed)) {
+                    (*m_window).draw((*it)->GetText());
+                    ++it;
+                }
+                else {
+                    delete* it;
+                    it = m_floating_texts.erase(it);
+                }
+            }
+
+            (*m_window).display();
+        }
+
+        activeSprite.setPosition(originalPos);
+        AddDrawableNEW(&activeSprite, RenderLayer::ENEMIES);
+    }
+
+    void PrintPlayerHPMP() {
+        DeleteDrawableNEW(&m_main_text, RenderLayer::UI);
+        sf::String sfName(m_player->getName(), std::locale(""));
+
+        std::wstring wName = sfName.toWideString();
+
+        std::wstring rawStr = wName + L" [Ур." + std::to_wstring(m_player->getLVL()) + L"]\n\n" +
+            L"HP: " + std::to_wstring(static_cast<int>(m_player->getRealHP())) + L" / " + std::to_wstring(static_cast<int>(m_player->getRealMaxHP())) + L"\n\n" +
+            L"MP: " + std::to_wstring(static_cast<int>(m_player->getRealMana())) + L" / " + std::to_wstring(static_cast<int>(m_player->getRealMaxMana()));
+
+        sf::String infoStr = rawStr;
+
+        m_main_text.setString(infoStr);
+        m_main_text.setOrigin(sf::Vector2f(m_main_text.getScale().x / 2, m_main_text.getScale().y / 2));
+        m_main_text.setPosition(sf::Vector2f(getWindowSize().x - (m_box.getGlobalBounds().size.x / 2) * 1.55f, getWindowSize().y - (m_box.getGlobalBounds().size.y / 2) * 1.2));
+
+        AddDrawableNEW(&m_main_text, RenderLayer::UI);
     }
 };
