@@ -1,7 +1,8 @@
-#include "MainMenu.h"
+﻿#include "MainMenu.h"
 #include "MainGame.h"
 #include <SFML/Graphics.hpp>
 #include "../Textures.h"
+#include "../fonts.h"
 #include <unordered_map>
 #include <string>
 #include <iostream>
@@ -14,15 +15,17 @@ void MainMenu::MainMenuLoop() {
 	sf::Vector2u windowSize = window.getSize();
 
 
+
 	sf::Sprite game_logo(textures::game_logo);
 	std::cout << textures::new_game_button.getSize().x <<"\n";
 	game_logo.setPosition(sf::Vector2f((windowSize.x - game_logo.getGlobalBounds().size.x)/2, (windowSize.y - game_logo.getGlobalBounds().size.y) / 10));
 
-	AddDrawable(&game_logo);
-
-	
-	AddButton(textures::new_game_button, textures::new_game_button_selected, sf::Vector2f((windowSize.x - textures::new_game_button.getSize().x) / 2, (windowSize.y - textures::new_game_button.getSize().y) / 1.58), "NewGame");
-	AddButton(textures::exit_button, textures::exit_button_selected, sf::Vector2f((windowSize.x - textures::exit_button.getSize().x) / 2, (windowSize.y - textures::new_game_button.getSize().y) / 1.58 + textures::exit_button.getSize().y*1.5), "Exit");
+	AddDrawableNEW(&game_logo, RenderLayer::UI);
+		
+	AddButton(textures::main_menu_button, textures::main_menu_button_selected, sf::Vector2f(windowSize.x / 2,
+		windowSize.y / 1.7f), "NewGame", L"Новая игра", fonts::pixel_font, sf::Color::Yellow, sf::Color::White,40);
+	AddButton(textures::main_menu_button, textures::main_menu_button_selected, sf::Vector2f(windowSize.x / 2,
+		windowSize.y / 1.7f + textures::main_menu_button.getSize().y * 1.35f), "Exit", L"Выход", fonts::pixel_font, sf::Color::Yellow, sf::Color::White, 40);
 
 	buttons[0]->onClick = [&window,this]() {
 		MainGame main_game;
@@ -31,11 +34,13 @@ void MainMenu::MainMenuLoop() {
 		window.clear();
 		main_game.GameLoop(window);
 		isAfterAnimationNeeded = true;
+		
 	};
 
 	buttons[1]->onClick = [&window, this]() {
 		toClose = true;		
 	};
+
 
 	sf::Clock clock;
 	while (window.isOpen() && !toClose)	{
@@ -72,7 +77,8 @@ void MainMenu::MainMenuLoop() {
 			SceneTransitionAnimationAfter(window);
 			isAfterAnimationNeeded = false;
 		}
-		DrawWindow(window);
+		DrawWindowNEW(window);
+		window.display();
 	}
 	SceneTransitionAnimationBefore(window);
 	window.close();

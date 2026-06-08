@@ -1,10 +1,10 @@
-#pragma once
+п»ї#pragma once
 #include "Scene.h"
 
 class MainGame : public Scene {
 private:
     
 public:
-    MainGame() : Scene("Затмение") {}
+    MainGame() : Scene("Р—Р°С‚РјРµРЅРёРµ") {}
     void GameLoop(sf::RenderWindow& window);
 };
