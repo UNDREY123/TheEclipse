@@ -1,19 +1,18 @@
-#include "Player.h"
+﻿#include "Player.h"
+
 
 #include "PlayerController.h"
 #include "Textures.h"
 
 Player::Player(sf::Texture& texture, int frames_count, sf::Vector2f start_pos,
-               float health, CollisionController* controller)
-    : Character(texture, frames_count, start_pos, health, controller) {
+               float health, CollisionController* controller, std::string name)
+    : Character(texture, frames_count, start_pos, health, controller,name) {
   setSize();
   setSprite(texture);
+
   m_controller = PlayerController::getPlayerController();
+  m_battle_player = new BattleScenePlayer("Игрок", "Player", 100.f,100.f,50.f,50.f,20.f,100.f,100.f,20.f,20.f,0.10f,1.2f,1,sf::Vector2f(0.f,0.f),textures::player_mini,100,60);
 }
-
-void Player::setSpeedReal(float speed) { m_speed_real = speed; };
-
-float Player::getSpeedReal() { return m_speed_real; };
 
 Player::~Player() {}
 
@@ -129,9 +128,14 @@ void Player::Update(float time) {
   }
 
   setSpritePosition();
-  sf::Vector2f pos = sf::Vector2f(Character::getPosition().x + 20,
-                                  Character::getPosition().y + 10);
+
+  sf::Vector2f pos = getSprite().getPosition();
+
   setHitboxPosition(pos);
+
+  getCollisionController()->updateObject("player", "player",
+      getHitbox().getGlobalBounds());
+
 }
 
 void Player::setState(State state) { m_state = state; }
@@ -143,3 +147,5 @@ void Player::setCurrentFrame(int current_frame) {
 State Player::getState() const { return m_state; }
 
 int Player::getCurrentFrame() const { return m_current_frame; }
+
+

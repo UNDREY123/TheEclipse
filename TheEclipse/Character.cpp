@@ -87,7 +87,7 @@ Direction Character::getDirection() const {
 	return m_direction;
 }
 
-sf::RectangleShape Character::getHitbox() {
+sf::RectangleShape& Character::getHitbox() {
 	return m_hitbox;
 }
 
