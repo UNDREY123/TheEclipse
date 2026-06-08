@@ -12,7 +12,7 @@ public:
 		float max_mana, float real_mana, float base_attack, float base_speed, float speed_left,
 		float base_defence, float base_agility, float base_crit_chance, float base_crit_dmg, int lvl,
 		sf::Vector2f pos, sf::Texture& mini_texture, float exp_to_next_lvl, float current_exp) :BattleSceneCharacter(name,type,max_health,real_health,max_mana,real_mana,
-			base_attack,base_speed,speed_left,base_defence,base_agility,base_crit_chance,base_crit_dmg,lvl,pos,mini_texture), m_exp_to_next_lvl(exp_to_next_lvl),m_current_exp(current_exp) {
+			base_attack,base_speed,speed_left,base_defence,base_agility,base_crit_chance,base_crit_dmg,lvl,pos,mini_texture, mini_texture), m_exp_to_next_lvl(exp_to_next_lvl),m_current_exp(current_exp) {
 
 		AddSkill(&skills::fire_ball);
 		AddSkill(&skills::meditation);

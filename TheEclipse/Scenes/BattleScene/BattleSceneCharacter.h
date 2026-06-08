@@ -39,12 +39,12 @@ protected:
 
 	sf::Vector2f m_pos = sf::Vector2f(0.f,0.f);
 
+	sf::Sprite m_sprite;
 	sf::Sprite m_mini_sprite;
 
 	std::vector<Condition> m_conditions_array;
 
 	std::vector<Skill*> m_skills;
-
 
 	std::vector<Item*> m_items;
 
@@ -54,7 +54,7 @@ public:
 	BattleSceneCharacter(sf::String name, std::string type, float max_health,	float real_health,
 	float max_mana, float real_mana, float base_attack, float base_speed, float speed_left,
 	float base_defence, float base_agility, float base_crit_chance, float base_crit_dmg, int lvl,
-	sf::Vector2f pos, sf::Texture& mini_texture): m_mini_sprite(mini_texture) {
+	sf::Vector2f pos, sf::Texture& texture, sf::Texture& mini_texture): m_sprite(texture), m_mini_sprite(mini_texture) {
 		m_name = name;
 		m_type = type;
 
@@ -256,13 +256,31 @@ public:
 
 	bool isDead() { return m_real_health == 0.f; }
 
-	void setMiniSpritePosition(sf::Vector2f new_pos) {
-		m_mini_sprite.setPosition(new_pos);
-	}
 
 	sf::Sprite& getMiniSprite() {
 		return m_mini_sprite;
 	}
+
+	sf::Vector2f getMiniSpritePosition() {
+		return m_mini_sprite.getPosition();
+	}
+
+	void setMiniSpritePosition(sf::Vector2f pos) {
+		return m_mini_sprite.setPosition(pos);
+	}
+
+	void setMainSpritePosition(sf::Vector2f new_pos) {
+		m_sprite.setPosition(new_pos);
+	}
+
+	sf::Sprite& getMainSprite() {
+		return m_sprite;
+	}
+
+	sf::Vector2f getMainSpritePosition() {
+		return m_mini_sprite.getPosition();
+	}
+
 
 	std::vector<Skill*> getSkills() { return m_skills; }
 	std::vector<Item*> getItems() { return m_items; }
