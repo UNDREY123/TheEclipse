@@ -408,140 +408,139 @@ C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\Ba
 C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\NameSpaces\Fonts.h(12,32): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
   (компиляция исходного файла "Scenes/BattleScene/BattleScene.cpp")
   
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,82): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(16,58): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,115): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(22,75): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,93): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(23,53): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,98): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(27,63): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,83): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(28,65): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(33,124): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(33,124): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(33,124): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(33,124): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(33,124): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(34,125): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(34,125): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(34,125): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(34,125): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(34,125): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(48,20): warning C4244: инициализация: преобразование "int64_t" в "float", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(137,79): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(137,79): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(137,79): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(137,79): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(137,79): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(251,86): warning C4267: аргумент: преобразование из "size_t" в "int"; возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,101): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:             T=unsigned int
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         and
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(296,65): warning C4244:         ]
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(331,33): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,82): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(18,58): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,115): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(24,75): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,93): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(25,53): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,98): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(29,63): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,83): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(30,65): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(35,124): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(35,124): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(35,124): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(35,124): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(35,124): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(36,125): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(36,125): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(36,125): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(36,125): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(36,125): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(139,79): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(139,79): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(139,79): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(139,79): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(139,79): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(257,86): warning C4267: аргумент: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,101): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:             T=unsigned int
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         and
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(302,65): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(338,33): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
 C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(430,16): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(522,16): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(605,24): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(932,126): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(932,126): warning C4244:         with
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(932,126): warning C4244:         [
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(932,126): warning C4244:             T=float
-C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(932,126): warning C4244:         ]
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(540,16): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(638,24): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(1026,126): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(1026,126): warning C4244:         with
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(1026,126): warning C4244:         [
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(1026,126): warning C4244:             T=float
+C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\BattleScene\BattleScene.cpp(1026,126): warning C4244:         ]
   BattleScene.h
 C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
 C:\Users\Кирилл\Desktop\TheEclipse-master\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         with

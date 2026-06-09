@@ -35,6 +35,9 @@ protected:
 	float m_base_crit_chance = 0.05f;
 	float m_base_crit_dmg = 1.2f;
 
+	float m_hp_decrese = 0.f;
+	float m_hp_increase = 0.f;
+
 	int m_level = 1;
 
 	sf::Vector2f m_pos = sf::Vector2f(0.f,0.f);
@@ -89,6 +92,9 @@ public:
 
 	const float getBaseCritChance();
 	const float getBaseCritDMG();
+
+	float getHpDecrease();
+	float getHpIncrease();
 
 	int getLVL();
 

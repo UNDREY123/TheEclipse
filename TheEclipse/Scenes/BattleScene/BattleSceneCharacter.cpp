@@ -62,7 +62,9 @@ void BattleSceneCharacter::ApplyOverTimeEffects() {
 	if (total_DOT > 0.f) {
 		setCurrentHP(m_real_health - total_DOT);
 	}
-	if (total_HOT > 0.f) setCurrentHP(m_real_health + total_HOT);
+	if (total_HOT > 0.f) { 
+		setCurrentHP(m_real_health + total_HOT);
+	}
 
 	if (total_mana_DOT > 0.f) setCurrentMana(m_real_mana - total_mana_DOT);
 	if (total_mana_HOT > 0.f) setCurrentMana(m_real_mana + total_mana_HOT);
@@ -171,7 +173,12 @@ const float BattleSceneCharacter::getBaseCritDMG() { return m_base_crit_dmg; }
 int BattleSceneCharacter::getLVL() { return m_level; }
 
 void BattleSceneCharacter::setCurrentHP(float HP) {
+
+	if (HP > m_real_health) m_hp_increase = HP - m_real_health;
+	else if (HP < m_real_health) m_hp_decrese = m_real_health - HP;
+
 	m_real_health = HP;
+
 	if (m_real_health > getRealMaxHP()) m_real_health = getRealMaxHP();
 	if (m_real_health < 0.f) m_real_health = 0.f;
 }
@@ -225,7 +232,7 @@ sf::Sprite& BattleSceneCharacter::getMainSprite() {
 }
 
 sf::Vector2f BattleSceneCharacter::getMainSpritePosition() {
-	return m_mini_sprite.getPosition();
+	return m_sprite.getPosition();
 }
 
 
@@ -258,4 +265,17 @@ void BattleSceneCharacter::AddSkill(Skill* skill) {
 	}
 
 	m_skills.push_back(skill);
+}
+
+
+float BattleSceneCharacter::getHpDecrease() {
+	float delta_hp = m_hp_decrese;
+	m_hp_decrese = 0.f;
+	return delta_hp;
+}
+
+float BattleSceneCharacter::getHpIncrease() {
+	float delta_hp = m_hp_increase;
+	m_hp_increase = 0.f;
+	return delta_hp;
 }
