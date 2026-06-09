@@ -5,7 +5,7 @@
 #include <map>
 
 #include "../UIElements/Button.h"
-#include "../Enemy.h"
+#include "MainGame/Enemy.h"
 
 enum class RenderLayer : size_t {
     BACKGROUND = 0,

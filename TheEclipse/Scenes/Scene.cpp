@@ -1,5 +1,5 @@
 ﻿#include "Scene.h"
-#include "../Camera.h"
+#include "../UIElements/Camera.h"
 
 std::string Scene::GetName() {
 	return scene_name;
