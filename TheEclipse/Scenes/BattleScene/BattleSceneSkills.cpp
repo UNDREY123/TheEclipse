@@ -1,6 +1,26 @@
 ﻿#include "BattleSceneSkills.h"
 #include "BattleSceneCharacter.h"
 
+Skill::Skill(sf::String name, sf::String desc, float mana, float value, bool is_heal, bool is_hp, TargetType target_type, Condition* cond)
+    : m_name(name),
+    m_description(desc),
+    m_mana_cost(mana),
+    m_damage_or_heal(value),
+    m_is_healing(is_heal),
+    m_is_healing_hp(is_hp),
+    m_target_type(target_type),
+    m_effect_to_apply(cond) {
+}
+
+void Skill::SetConditionEffect(Condition* cond) {
+    m_effect_to_apply = cond;
+}
+
+sf::String Skill::getName() const { return m_name; }
+sf::String Skill::getDescription() const { return m_description; }
+float Skill::getManaCost() const { return m_mana_cost; }
+TargetType Skill::getTargetType() const { return m_target_type; }
+
 bool Skill::CanCast(BattleSceneCharacter* caster) {
     return caster->getRealMana() >= m_mana_cost;
 }

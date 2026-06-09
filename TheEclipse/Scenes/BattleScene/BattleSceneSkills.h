@@ -22,18 +22,14 @@ protected:
     Condition* m_effect_to_apply;
 
 public:
-    Skill(sf::String name, sf::String desc, float mana, float value, bool is_heal,bool is_hp, TargetType target_type, Condition* cond = nullptr)
-        : m_name(name), m_description(desc), m_mana_cost(mana), m_damage_or_heal(value), m_is_healing(is_heal), m_is_healing_hp(is_hp), m_target_type(target_type), m_effect_to_apply(cond){
-    }
+    Skill(sf::String name, sf::String desc, float mana, float value, bool is_heal, bool is_hp, TargetType target_type, Condition* cond = nullptr);
 
-    void SetConditionEffect(Condition* cond) {
-        m_effect_to_apply = cond;
-    }
+    void SetConditionEffect(Condition* cond);
 
-    sf::String getName() const { return m_name; }
-    sf::String getDescription() const { return m_description; }
-    float getManaCost() const { return m_mana_cost; }
-    TargetType getTargetType() const { return m_target_type; }
+    sf::String getName() const;
+    sf::String getDescription() const;
+    float getManaCost() const;
+    TargetType getTargetType() const;
 
     bool CanCast(BattleSceneCharacter* caster);
 

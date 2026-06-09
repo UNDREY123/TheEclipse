@@ -21,9 +21,6 @@ public:
 		sf::Vector2f offset = sf::Vector2f(0, 0)) : 
 		Button(texture_button_non_chosen, texture_button_chosen, start_pos, new_name, text1, font1, new_color1, new_color2, s, offset),
 		isPressed(false), m_texture_pressed(texture_pressed), m_color_pressed(new_color3) {
-
-
-
 	}
 
 	void setIsPressed(bool pressed) {

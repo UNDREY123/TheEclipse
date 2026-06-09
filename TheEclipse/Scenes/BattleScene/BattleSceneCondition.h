@@ -44,8 +44,6 @@ public:
 
 	float m_mana_dot_damage = 0.f;
 	float m_mana_hot_healing = 0.f;
-	
-
 
 	int duration = 1;
 
