@@ -10,6 +10,7 @@ class ItemButton : public BattleButton {
 	BattleSceneCharacter* m_player;
 	Item* m_item;
 	sf::Color m_color_unavailable;
+	bool m_is_available;
 
 public:
 	ItemButton(const sf::Texture& texture_button_non_chosen,
@@ -28,16 +29,38 @@ public:
 		BattleSceneCharacter* player,
 		Item* item,
 		sf::Vector2f offset = sf::Vector2f(0, 0)) : BattleButton(texture_button_non_chosen, texture_button_chosen, texture_pressed, start_pos,
-			new_name, text1, font1, new_color1, new_color2, new_color3, s, offset), m_texture_unavailable(texture_unavailable), m_player(player), m_item(item), m_color_unavailable(new_color4) {
-	}
+			new_name, text1, font1, new_color1, new_color2, new_color3, s, offset), 
+		m_texture_unavailable(texture_unavailable), 
+		m_player(player), m_item(item), 
+		m_color_unavailable(new_color4) {
 
-	bool isAvailable() { return m_item->CanUse(); }
+		m_is_available = isAvailable();
 
-	void Update() {
 		if (!isAvailable()) {
 			text.setFillColor(m_color_unavailable);
 			sprite.setTexture(m_texture_unavailable);
 		}
+
 	}
+
+	bool isAvailable() { return m_item->CanUse(); }
+
+
+	void Update() {
+		if (!isAvailable() && m_is_available) {
+			text.setFillColor(m_color_unavailable);
+			sprite.setTexture(m_texture_unavailable);
+			m_is_available = false;
+		}
+		if (isAvailable() && !m_is_available) {
+			text.setFillColor(color_non_chosen);
+			sprite.setTexture(texture_non_chosen);
+			m_is_available = true;
+		}
+	}
+
+	Item* getItem() { return m_item; }
+
+	void setText(sf::String new_text) { text.setString(new_text); }
 
 };

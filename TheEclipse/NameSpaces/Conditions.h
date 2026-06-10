@@ -69,12 +69,12 @@ namespace conditions {
 
         defence_buff.m_name = L"Оборона";
         defence_buff.duration = 2;
-        defence_buff.m_speed_mult = 1.25f;
+        defence_buff.m_defence_mult = 1.25f;
         defence_buff.m_type = ConditionType::BUFF;
 
         defence_buff_instant.m_name = L"Зашита";
         defence_buff_instant.duration = 1;
-        defence_buff_instant.m_speed_mult = 1.5f;
+        defence_buff_instant.m_defence_mult = 1.5f;
         defence_buff_instant.m_type = ConditionType::BUFF;
     }
 }
