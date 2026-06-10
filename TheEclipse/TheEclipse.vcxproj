@@ -212,6 +212,9 @@
     <Image Include="sprites\character\top\4.png" />
     <Image Include="sprites\character\top\5.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="Locations\test.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

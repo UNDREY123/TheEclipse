@@ -47,9 +47,25 @@ void PlayerController::controllPlayer(Player* player, float time) {
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
     std::vector<std::string> objects =
-        player->checkInteraction(player->getCollisionController(), "wall");
+        player->checkInteraction(player->getCollisionController(), "enter");
     for (std::string obj : objects) {
-      std::cout << obj << ' ';
+      if (obj == "enter_1") {
+        sf::Vector2f pos(408, 456);
+        player->setPosition(pos);
+        player->getScene()->ClearScene(player->getCollisionController(), player);
+        player->getScene()->SecondScene(
+            player->getWindow(), player->getCollisionController(), player);
+        player->getScene()->UpdateScene(player->getCollisionController());
+      }
+      if (obj == "enter_2") {
+        sf::Vector2f pos(936, 1032);
+        player->setPosition(pos);
+        player->getScene()->ClearScene(player->getCollisionController(),
+                                       player);
+        player->getScene()->StartScene(
+            player->getWindow(), player->getCollisionController(), player);
+        player->getScene()->UpdateScene(player->getCollisionController());
+      }
     }
     std::cout << '\n';
   }

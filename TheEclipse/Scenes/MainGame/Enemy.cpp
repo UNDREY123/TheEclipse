@@ -142,20 +142,14 @@ void Enemy::ApplyMovement(float time) {
     std::unordered_map<std::string, sf::FloatRect> walls =
         getCollisionController()->getTypeHitBoxes("wall");
 
-    std::unordered_map<std::string, sf::FloatRect> enemies =
-        getCollisionController()->getTypeHitBoxes("enemy");
-
     std::unordered_map<std::string, sf::FloatRect> player =
         getCollisionController()->getTypeHitBoxes("player");
-
-    enemies.erase(getName());
 
     std::unordered_map<std::string, sf::FloatRect> collisions;
 
 
     collisions.insert(player.begin(), player.end());
     collisions.insert(walls.begin(),walls.end());
-    collisions.insert(enemies.begin(), enemies.end());
 
 
     sf::Vector2f attempt = sf::Vector2f(0, velocity.y);
@@ -242,16 +236,16 @@ void Enemy::UpdateAnimation(float time) {
 void Enemy::SetFrameByDirection(int frame) {
     switch (getDirection()) {
     case Direction::DOWN:
-        setSprite(textures::player_textures_down[frame]);
+        setSprite(textures::slime_textures_down[frame]);
         break;
     case Direction::UP:
-        setSprite(textures::player_textures_up[frame]);
+        setSprite(textures::slime_textures_up[frame]);
         break;
     case Direction::LEFT:
-        setSprite(textures::player_textures_left[frame]);
+        setSprite(textures::slime_textures_left[frame]);
         break;
     case Direction::RIGHT:
-        setSprite(textures::player_textures_right[frame]);
+        setSprite(textures::slime_textures_right[frame]);
         break;
     }
 }

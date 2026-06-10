@@ -1,5 +1,15 @@
 ﻿#include "Scene.h"
 #include "../UIElements/Camera.h"
+#include "../../NameSpaces/Textures.h"
+
+sf::Texture& Scene::get_texture_by_name(std::string name) {
+  if (name == "enemy_start")
+    return textures::player_textures_down[0];
+  else if (name == "wall")
+    return textures::wall_400x400;
+  else
+    throw std::invalid_argument("Unknow texture: \"" + name + "\"");
+}
 
 std::string Scene::GetName() {
 	return scene_name;
@@ -28,10 +38,7 @@ void Scene::AddButton(const sf::Texture& texture_button_non_chosen,
 void Scene::AddEnemy(Enemy* enemy) {
 
 	AddDrawableNEW(&enemy->getSprite(), RenderLayer::ENEMIES);
-	AddDrawableNEW(&enemy->getDetectionRange(), RenderLayer::UI);
-	AddDrawableNEW(&enemy->getHitbox(), RenderLayer::UI);
 
-	enemies.push_back(enemy);
 }
 
 void Scene::UpdateEnemies() {
@@ -45,8 +52,6 @@ void Scene::UpdateEnemies() {
 
 		if (enemy->getHP() == 0) {
 			DeleteDrawableNEW(&enemy->getSprite(), RenderLayer::ENEMIES);
-			DeleteDrawableNEW(&enemy->getDetectionRange(), RenderLayer::UI);
-			DeleteDrawableNEW(&enemy->getHitbox(), RenderLayer::UI);
 
 			delete enemy;
 
@@ -169,5 +174,34 @@ void Scene::DrawWindowNEW(sf::RenderWindow& window) {
 			}
 		}
 	}
+}
+
+void Scene::UpdateScene(CollisionController* collisionController) {
+  for (auto enemy : enemies) AddEnemy(enemy);
+  for (auto wall : walls) {
+    AddDrawableNEW(&wall->getSprite(), RenderLayer::DECORATION);
+    if (wall->getCollision())
+      collisionController->addObject(wall->getType(), wall->getName(),
+                                     wall->getSprite().getGlobalBounds());
+  }
+}
+
+void Scene::ClearScene(CollisionController* collisionController,
+                       Player* player) {
+  for (std::vector<Enemy*>::iterator it = enemies.begin();
+       it != enemies.end();) {
+    Enemy* enemy = *it;
+    DeleteDrawableNEW(&enemy->getSprite(), RenderLayer::ENEMIES);
+    DeleteDrawableNEW(&enemy->getDetectionRange(), RenderLayer::UI);
+    DeleteDrawableNEW(&enemy->getHitbox(), RenderLayer::UI);
+    delete enemy;
+    it = enemies.erase(it);
+  }
+  collisionController->clear();
+  collisionController->addObject("player", "player",
+                                 player->getHitbox().getGlobalBounds());
+  for (auto wall : walls)
+    DeleteDrawableNEW(&wall->getSprite(), RenderLayer::DECORATION);
+  walls.clear();
 }
 

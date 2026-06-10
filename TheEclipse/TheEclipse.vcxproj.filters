@@ -230,4 +230,7 @@
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="Locations\test.txt" />
+  </ItemGroup>
 </Project>

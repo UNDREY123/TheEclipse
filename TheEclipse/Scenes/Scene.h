@@ -6,6 +6,7 @@
 
 #include "../UIElements/Button.h"
 #include "MainGame/Enemy.h"
+#include "MainGame/Wall.h"
 
 enum class RenderLayer : size_t {
     BACKGROUND = 0,
@@ -28,10 +29,13 @@ class Scene {
 
   std::string scene_name;
   std::vector<Enemy*> enemies;
+  std::vector<Wall*> walls;
   sf::Clock m_clock;
   sf::Time m_previousTime = m_clock.getElapsedTime();
   Camera* m_camera;
   sf::RenderWindow* m_window;
+
+  sf::Texture& get_texture_by_name(std::string name);
 
  public:
   bool toClose = false;
@@ -90,6 +94,9 @@ class Scene {
       return timeInMicroseconds / 300.f;
   }
 
+    void UpdateScene(CollisionController* collisionController);
+
+  void ClearScene(CollisionController* collisionController, Player* player);
 
 
   void setWindow(sf::RenderWindow* win) { m_window = win; }

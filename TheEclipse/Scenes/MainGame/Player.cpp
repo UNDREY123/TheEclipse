@@ -5,10 +5,13 @@
 #include "../../NameSpaces/Textures.h"
 
 Player::Player(sf::Texture& texture, int frames_count, sf::Vector2f start_pos,
-               float health, CollisionController* controller, std::string name)
+               float health, CollisionController* controller, std::string name,
+               MainGame* scene, sf::RenderWindow* window)
     : Character(texture, frames_count, start_pos, health, controller,name) {
   setSize();
   setSprite(texture);
+  m_scene = scene;
+  m_window = window;
 
   m_controller = PlayerController::getPlayerController();
   m_battle_player = new BattleScenePlayer("Игрок", "Player", 100.f,100.f,50.f,50.f,20.f,100.f,100.f,20.f,20.f,0.10f,1.2f,1,sf::Vector2f(0.f,0.f),textures::player_mini,100,60);

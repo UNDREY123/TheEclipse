@@ -1,18 +1,20 @@
 #pragma once
+#include "MainGame.h"
 
 class Player;
 
 class PlayerController {
-private:
-	PlayerController() = default;
-	static PlayerController* controller;
-public:
+ private:
+  PlayerController() = default;
+  static PlayerController* controller;
 
-    PlayerController(PlayerController const&) = delete;
-    void operator=(PlayerController const&) = delete;
-    ~PlayerController();
+ public:
 
-    static PlayerController* getPlayerController();
+  PlayerController(PlayerController const&) = delete;
+  void operator=(PlayerController const&) = delete;
+  ~PlayerController();
 
-    void controllPlayer(Player* player, float time);
+  static PlayerController* getPlayerController();
+
+  void controllPlayer(Player* player, float time);
 };
