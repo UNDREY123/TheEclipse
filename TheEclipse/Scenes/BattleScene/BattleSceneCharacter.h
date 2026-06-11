@@ -4,12 +4,14 @@
 #include "../../NameSpaces/Skills.h"
 #include "../../NameSpaces/Items.h"
 
+// Перечисление типов врагов в боевой сцене
 enum class BattleSceneEnemyType {
 	SLIME,
 	SKELETON,
 	ZOMBIE
 };
 
+// Базовый класс для всех персонажей в боевой сцене
 class BattleSceneCharacter {
 
 protected:
@@ -35,8 +37,8 @@ protected:
 	float m_base_crit_chance = 0.05f;
 	float m_base_crit_dmg = 1.2f;
 
-	float m_hp_decrese = 0.f;
-	float m_hp_increase = 0.f;
+	float m_hp_decrese = 0.f; // Накопленное уменьшение HP
+	float m_hp_increase = 0.f; // Накопленное увеличение HP
 
 	int m_level = 1;
 
@@ -61,24 +63,24 @@ public:
 
 	virtual ~BattleSceneCharacter() = default;
 
+	// Управление эффектами
+
 	void AddCondition(const Condition& cond);
-
 	void UpdateConditions();
-
 	void ApplyOverTimeEffects();
+
+	// Геттеры характеристик (с учётом эффектов)
 
 	const float getRealSpeed();
 	const float getRealMaxHP();
-
 	const float getRealMaxMana();
-
 	const float getRealAttack();
-
 	const float getRealAgility();
 	const float getRealDefence();
 	const float getRealCritChance();
 	const float getRealCritDMG();
 
+	// Геттеры базовых характеристик
 
 	const float getBaseSpeed();
 	const float getBaseHP();
@@ -86,12 +88,13 @@ public:
 	const float getBaseAttack();
 	const float getBaseAgility();
 	const float getBaseDefence();
-
-	const float getRealHP();
-	const float getRealMana();
-
 	const float getBaseCritChance();
 	const float getBaseCritDMG();
+
+	// Геттеры текущих значений Здоровья и Маны
+
+	const float getRealHP();
+	const float getRealMana();	
 
 	float getHpDecrease();
 	float getHpIncrease();
@@ -99,35 +102,32 @@ public:
 	int getLVL();
 
 	void setCurrentHP(float HP);
-
 	void setCurrentMana(float mana);
-
 	void setSpeedLeft(float sp);
 
+	// Получить оставшееся время до хода
 	float getSpeedLeft();
 
 	std::string getName();
 
+	// Получить урон (с учётом защиты)
 	void TakeDamage(float raw_damage);
 
 	bool isDead();
 
+	// Работа со спрайтами
+
 	sf::Sprite& getMiniSprite();
-
 	sf::Vector2f getMiniSpritePosition();
-
 	void setMiniSpritePosition(sf::Vector2f pos);
-
 	void setMainSpritePosition(sf::Vector2f new_pos);
-
 	sf::Sprite& getMainSprite();
-
 	sf::Vector2f getMainSpritePosition();
 
 
+	// Работа с навыками и предметами
 	std::vector<Skill*> getSkills();
 	std::vector<Item*> getItems();
-
 	size_t getConditionsCount() const;
 
 	virtual void AddItem(Item* item, int x);

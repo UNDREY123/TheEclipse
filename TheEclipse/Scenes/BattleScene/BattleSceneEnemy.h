@@ -3,8 +3,6 @@
 #include "BattleSceneCharacter.h";
 #include "../../UIElements/Button.h";
 
-
-
 class BattleSceneEnemy : public BattleSceneCharacter {
 
 	float m_exp_given;

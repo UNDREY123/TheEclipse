@@ -12,6 +12,7 @@ Skill::Skill(sf::String name, sf::String desc, float mana, float value, bool is_
     m_effect_to_apply(cond) {
 }
 
+// Устанавливает дополнительный эффект навыка
 void Skill::SetConditionEffect(Condition* cond) {
     m_effect_to_apply = cond;
 }
@@ -21,16 +22,19 @@ sf::String Skill::getDescription() const { return m_description; }
 float Skill::getManaCost() const { return m_mana_cost; }
 TargetType Skill::getTargetType() const { return m_target_type; }
 
+//Проверяет, может ли caster применить навык
 bool Skill::CanCast(BattleSceneCharacter* caster) {
     return caster->getRealMana() >= m_mana_cost;
 }
 
+//Применяет навык от caster к целям targets
 void Skill::Apply(BattleSceneCharacter* caster, const std::vector<BattleSceneCharacter*>& targets) {
 
     if (caster == nullptr || targets.empty() || !CanCast(caster)) return;
 
     caster->setCurrentMana(caster->getRealMana() - m_mana_cost);
 
+    // Обработка навыков, действующих только на самого себя
     if (m_target_type == TargetType::SELF) {
         if (m_is_healing) {
             if (m_is_healing_hp) {
@@ -48,9 +52,11 @@ void Skill::Apply(BattleSceneCharacter* caster, const std::vector<BattleSceneCha
             caster->AddCondition(*m_effect_to_apply);
         }
     }
-    else {
+    else { // Обработка навыков, действующих на других персонажей
 
         for (BattleSceneCharacter* target : targets) {
+
+            if (target == nullptr || target->isDead()) continue;
 
             if (m_effect_to_apply) {
                 target->AddCondition(*m_effect_to_apply);
@@ -68,10 +74,6 @@ void Skill::Apply(BattleSceneCharacter* caster, const std::vector<BattleSceneCha
             }
             else {
                 target->TakeDamage(m_damage_or_heal);
-            }
-
-            if (m_effect_to_apply) {
-                target->AddCondition(*m_effect_to_apply);
             }
         }
     }

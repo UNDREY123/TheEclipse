@@ -1,11 +1,15 @@
 ﻿#include "BattleSceneEnemyCreator.h"
 
+//Создаёт врага указанного типа с заданным уровнем
 BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type, int level) {
 
+    // Нормализация уровня: ограничиваем допустимым диапазоном (1-99)
     if (level < 1) level = 1;
     if (level > 99) level = 99;
 
+    // Модификатор уровня для масштабирования характеристик
     int lvl_modifier = level - 1;
+
     float max_health;
 
     float max_mana;
@@ -24,8 +28,8 @@ BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type
     float exp_to_give;
 
     switch (type) {
-    case(BattleSceneEnemyType::SLIME):
 
+    case(BattleSceneEnemyType::SLIME):
 
         max_health = 100.f + (40.f * lvl_modifier);
 
@@ -39,7 +43,7 @@ BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type
 
         base_agility = 10.f + (5.f * lvl_modifier);
 
-        base_crit_chance = 0.05f + (0.05f * lvl_modifier);
+        base_crit_chance = std::min(0.95f, 0.05f + (0.05f * lvl_modifier));
         base_crit_dmg = 1.1f + (0.5f * lvl_modifier);
 
         exp_to_give = 20.f + (30.f * lvl_modifier);
@@ -62,7 +66,7 @@ BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type
 
         base_agility = 20.f + (10.f * lvl_modifier);
 
-        base_crit_chance = 0.10f + (0.8f * lvl_modifier);
+        base_crit_chance = std::min(0.95f, 0.10f + (0.08f * lvl_modifier));
         base_crit_dmg = 1.5f + (0.1f * lvl_modifier);
 
         exp_to_give = 40.f + (30.f * lvl_modifier);
@@ -85,7 +89,7 @@ BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type
 
         base_agility = 10.f + (5.f * lvl_modifier);
 
-        base_crit_chance = 0.05f + (0.05f * lvl_modifier);
+        base_crit_chance = std::min(0.95f, 0.05f + (0.05f * lvl_modifier));
         base_crit_dmg = 1.1f + (0.5f * lvl_modifier);
 
         exp_to_give = 30.f + (40.f * lvl_modifier);
@@ -93,5 +97,12 @@ BattleSceneEnemy* BattleSceneEnemyCreator::CreateEnemy(BattleSceneEnemyType type
         return new BattleSceneEnemy("Зомби", "Zombie", max_health, max_health, max_mana, max_mana,
             base_attack, base_speed, base_speed, base_defence, base_agility, base_crit_chance, base_crit_dmg,
             level, exp_to_give, sf::Vector2f(0.f, 0.f), textures::battle_slime_big, textures::battle_slime_big);
+
+    
+    // Обработка неизвестного типа врага
+    default:
+        std::cout << "Ошибка: неизвестный тип врага: " << static_cast<int>(type) << std::endl;
+        return nullptr;
     }
+
 }
