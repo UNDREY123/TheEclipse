@@ -4,19 +4,19 @@
 #include "../../UIElements/Camera.h"
 
 
+// Основной цикл сцены награды
+// Отображает результаты боя: победа/поражение, полученный опыт, изменение характеристик, полученные предметы
 void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
-
-	sf::VideoMode desktopMode = sf::VideoMode::getDesktopMode();
 
 	sf::Vector2u windowSize = window.getSize();
 
+	// Создание фонового окна для информации
 	sf::Sprite box(textures::big_window);
-
 	box.setOrigin(sf::Vector2f(box.getTexture().getSize().x / 2, box.getTexture().getSize().y / 2));
 	box.setPosition(sf::Vector2f(windowSize.x/2, box.getTexture().getSize().y * 0.68));
-
 	AddDrawableNEW(&box, RenderLayer::BACKGROUND);
 
+	// Создание главного текста (победа/поражение)
 	sf::Text main_text(fonts::pixel_font);
 	main_text.setFillColor(sf::Color::White);
 	main_text.setCharacterSize(120);
@@ -30,6 +30,7 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 	AddButton(textures::main_menu_button, textures::main_menu_button_selected, sf::Vector2f(windowSize.x / 2,
 		windowSize.y * 0.8f), "Next", L"Далее", fonts::pixel_font, sf::Color::Yellow, sf::Color::White, 40);
 
+	// При нажатии кнопки "Далее" происходит закрытие сцены
 	buttons[0]->onClick = [&window, this]() {
 		toClose = true;
 	};
@@ -38,13 +39,13 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 	stat_text.setFillColor(sf::Color::White);
 	stat_text.setCharacterSize(24);
 
-	Camera* camera = new Camera;
+	Camera camera;
 
 	sf::Vector2f center(windowSize.x / 2.f, windowSize.y / 2.f);
-	camera->setPosition(center);
-	camera->Update(0.f);
+	camera.setPosition(center);
+	camera.Update(0.f);
 
-
+	// Сохранение старых значений характеристик для сравнения
 	float old_lvl = m_player->getLVL();
 	float old_speed = m_player->getBaseSpeed();
 	float old_HP = m_player->getBaseHP();
@@ -55,6 +56,8 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 
 	float old_crit_chance = m_player->getBaseCritChance();
 	float old_crit_DMG = m_player->getBaseCritDMG();
+
+	// Начисляние опыта и повышение уровня только при победе
 	if (!m_player->isDead() && m_enemies_count == 0) {
 		m_player->GiveExp(m_exp_reward);
 		m_player->LevelUP();
@@ -63,7 +66,7 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 		m_exp_reward = 0;
 	}
 	
-
+	// Формирование строки со статистикой (старые значения --> новые значения)
 	stat_text.setString(
 		L"Опыта получено:         " + std::to_wstring(static_cast<int>(m_exp_reward))+
 		L"\n\nДо следующего уровня:   " + std::to_wstring(static_cast<int>(m_player->getEXPToNextLVL())) +
@@ -81,39 +84,37 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 	stat_text.setPosition(sf::Vector2f(windowSize.x / 2, windowSize.y * 0.45f));
 
 	AddDrawableNEW(&stat_text, RenderLayer::UI);
-	std::vector<int> item_rewards;
 
+	// Генератор случайных чисел для выпадения предметов
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_int_distribution<> distrib(0, 2);
+	std::uniform_int_distribution<> distrib(0, 2); // 0 - не выпал, 1 или 2 - количество
 
 	std::wstring rawStr = L"Получены предметы : ";
-	std::wstring rawStr2 = L"Никакие предметы не получены";
-
-	
+	std::wstring rawStr2 = L"Никакие предметы не получены";	
 
 	sf::Text rew_text(fonts::pixel_font);
 	rew_text.setFillColor(sf::Color::White);
 	rew_text.setCharacterSize(24);	
-	sf::String infoStr = "";
+	sf::String infoStr = "";	
 
-	AddDrawableNEW(&main_text, RenderLayer::UI);
 	bool gotten_any = false;
 
 	if (!m_player->isDead() && m_enemies_count == 0) {
 		for (Item* item : m_reward) {
 			int rew = distrib(gen);
 			if (rew != 0) {
-				m_player->AddItem(item, rew);
+				m_player->AddItem(item, rew); // Добавление предмета игроку
 				rawStr += L" " + item->getName() + L" X " + std::to_wstring(rew);
 				gotten_any = true;
 			}
-			item_rewards.push_back(rew);
 		}
 	}
 
-	if(gotten_any) infoStr = rawStr;
+	// Отображение списка полученных предметов или сообщение об их отсутствии
+	if (gotten_any) infoStr = rawStr;
 	else infoStr = rawStr2;
+
 	rew_text.setString(infoStr);
 	rew_text.setOrigin(sf::Vector2f(rew_text.getLocalBounds().size.x / 2, rew_text.getLocalBounds().size.y / 2));
 	rew_text.setPosition(sf::Vector2f(windowSize.x / 2, windowSize.y * 0.7f));
@@ -122,21 +123,24 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 
 	sf::Clock clock;
 
+	// Основной игровой цикл
 	while (window.isOpen() && !toClose) {
 		window.clear();
-		float time = clock.getElapsedTime().asMicroseconds();
-		clock.restart();
-		time /= 300;
 
+		// Обработка событий
 		while (const std::optional event = window.pollEvent())
 		{
+			// Закрытие окна
 			if (event->is<sf::Event::Closed>())
 				window.close();
+
+			// Нажатие ESC - выход
 			if (const sf::Event::KeyPressed* key = event->getIf<sf::Event::KeyPressed>()) {
 				if (key->code == sf::Keyboard::Key::Escape) {
 					toClose = true;
 				}
 			}
+			// Обработка кликов по кнопкам
 			if (const sf::Event::MouseButtonPressed* button = event->getIf<sf::Event::MouseButtonPressed>()) {
 				if (button->button == sf::Mouse::Button::Left) {
 					sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
@@ -148,18 +152,25 @@ void RewardScene::RewardSceneLoop(sf::RenderWindow& window) {
 		}
 
 		sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+		// Обновление состояния кнопок (подсветка при наведении)
 		for (Button* tmp : buttons) {
 			if (tmp->IsCursorCollision(mousePos)) tmp->SetChosen();
 			else tmp->SetNonChosen();
 		}
+
+		// Анимация перехода после появления сцены (если нужна)
 		if (isAfterAnimationNeeded) {
 			SceneTransitionAnimationAfter(window);
 			isAfterAnimationNeeded = false;
 		}
+
 		DrawWindowNEW(window);
 		window.display();
 	}
-	SceneTransitionAnimationBefore(window, camera->getView().getCenter(), 1);
+
+	// Анимация выхода из сцены
+	SceneTransitionAnimationBefore(window, camera.getView().getCenter(), 1);
 	window.clear();
 	window.setView(window.getDefaultView());
 
