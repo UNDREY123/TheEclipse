@@ -62,8 +62,6 @@ void Skill::Apply(BattleSceneCharacter* caster, const std::vector<BattleSceneCha
                 target->AddCondition(*m_effect_to_apply);
             }
 
-            if (target == nullptr || target->isDead()) continue;
-
             if (m_is_healing) {
                 if (m_is_healing_hp) {
                     target->setCurrentHP(target->getRealHP() + m_damage_or_heal);

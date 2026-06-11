@@ -13,7 +13,7 @@
 bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
     // Если игрок мёртв до начала боя - сразу поражение
-    if (m_player->getRealHP() <= 0.f) return 0;
+    if ( !m_player && m_player->getRealHP() <= 0.f) return 0;
 
     sf::Vector2u windowSize = window.getSize();
 
@@ -403,6 +403,7 @@ void BattleScene::AddBattleEnemy() {
         // Отображаение урона в виде вылетающего числа
         if (damage_taken > 0.f) this->SpawnFloatingText(std::to_wstring(static_cast<int>(damage_taken)), enemy->getMainSprite().getPosition(), sf::Color::Red);
 
+        ResetBattleButtons();
         PlayHitShakeAnimation(enemy);
         EndActiveTurn();
 
