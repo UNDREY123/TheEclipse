@@ -1,5 +1,6 @@
 ﻿#include "Button.h"
 
+// Проверяет, находится ли курсор в пределах кнопки
 bool Button::IsCursorCollision(sf::Vector2f cursor_pos) {
 	return bounds.contains(cursor_pos);
 
@@ -17,6 +18,8 @@ std::string Button::GetName() {
 	return name;
 }
 
+// Переключает кнопку в выбранное состояние
+// Меняет текстуру и цвет текста, но только если кнопка ещё не выбрана
 void Button::SetChosen() {
 	if (!isChosen) { 
 		text.setFillColor(color_chosen);
@@ -24,6 +27,7 @@ void Button::SetChosen() {
 		isChosen = true;
 	}
 }
+
 void Button::SetNonChosen() {
 	if (isChosen) {
 		text.setFillColor(color_non_chosen);
@@ -45,7 +49,7 @@ Button::Button(const sf::Texture& texture_button_non_chosen,
 	texture_non_chosen(texture_button_non_chosen),
 	texture_chosen(texture_button_chosen),
 	font(font1),
-	sprite(texture_button_non_chosen),
+	sprite(texture_button_non_chosen), // Начинает с обычной текстуры
 	text(font1),
 	color_chosen(new_color1),
 	color_non_chosen(new_color2),
@@ -73,4 +77,18 @@ Button::Button(const sf::Texture& texture_button_non_chosen,
 
 bool Button::GetIsChosen() {
 	return isChosen;
+}
+
+void Button::UpdateInfoText(const sf::String& infoStr, sf::Vector2f enemyPos, float enemyHeight) {
+
+	text.setString(infoStr);
+	sf::FloatRect textBounds = text.getLocalBounds();
+	text.setOrigin(sf::Vector2f(textBounds.size.x / 2.f, 0.f));
+	text.setPosition(sf::Vector2f(enemyPos.x, enemyPos.y + (enemyHeight / 2.f) + 45.f));
+}
+
+void Button::SetPosition(sf::Vector2f new_pos) {
+	sprite.setPosition(new_pos);
+	text.setPosition(new_pos + m_offset);
+	bounds = sprite.getGlobalBounds();
 }

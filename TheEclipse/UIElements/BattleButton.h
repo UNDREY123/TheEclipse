@@ -1,6 +1,9 @@
 ﻿#pragma once
 #include "Button.h"
 
+// Класс кнопки для боевой сцены
+// Расширяет базовый Button, добавляя третье состояние - "Нажата"
+// Используется для отображения выбранного действия в бою
 class BattleButton : public Button {
 protected:
 	bool isPressed;
@@ -23,8 +26,9 @@ public:
 		isPressed(false), m_texture_pressed(texture_pressed), m_color_pressed(new_color3) {
 	}
 
+	// Устанавливает состояние нажатия кнопки
 	void setIsPressed(bool pressed) {
-		if (isPressed != pressed) {
+		if (isPressed != pressed) { // Состояние изменяется только если оно действительно поменялось
 			isPressed = pressed;
 			if (isPressed) {
 				text.setFillColor(m_color_pressed);

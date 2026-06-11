@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 
+// Класс для создания вылетающего текста (урон, лечение)
 class FloatingText {
 
     sf::Text m_text;
@@ -23,26 +24,29 @@ public:
 
         m_text.setOrigin(sf::Vector2f(m_text.getLocalBounds().size.x / 2.f, m_text.getLocalBounds().size.y / 2.f));
 
+        // Случайное смещение для разброса текста
         float randomOffsetX = static_cast<float>(rand() % 41 - 20);
         float randomOffsetY = static_cast<float>(rand() % 31 - 15);
 
         m_position = sf::Vector2f(startPos.x + randomOffsetX, startPos.y + randomOffsetY);
         m_text.setPosition(m_position);
 
-        m_life_clock.restart();
+        m_life_clock.restart(); // Запускаем таймер жизни
     }
 
-
+    // Обновление состояние текста
     bool Update() {
 
         float elapsedSeconds = m_life_clock.getElapsedTime().asSeconds();
 
+        // Если время жизни истекло, в озвращаем false для удаления
         if (elapsedSeconds >= m_lifetime) return false;
 
         m_lifetime -= elapsedSeconds;
 
         m_text.setPosition(sf::Vector2f(m_position.x, m_position.y - (m_speed * elapsedSeconds)));
 
+        // Вычисление прозрачности: чем дольше живёт текст, тем прозрачнее
         float alphaProgress = 1.0f - (elapsedSeconds / m_max_lifetime);
 
         sf::Color currentColor = m_text.getFillColor();

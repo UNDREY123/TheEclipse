@@ -5,6 +5,8 @@
 #include "../Scenes/BattleScene/BattleSceneCharacter.h"
 
 
+// Кнопка предмета для боевой сцены
+// Расширяет BattleButton, добавляя недоступнкпное состояния (когда предмета больше не осталось)
 class ItemButton : public BattleButton {
 	const sf::Texture& m_texture_unavailable;
 	BattleSceneCharacter* m_player;
@@ -34,8 +36,10 @@ public:
 		m_player(player), m_item(item), 
 		m_color_unavailable(new_color4) {
 
+		// Проверяем доступность предмета при создании
 		m_is_available = isAvailable();
 
+		// Если предмет недоступен, сразу переключаем в недоступное состояние
 		if (!isAvailable()) {
 			text.setFillColor(m_color_unavailable);
 			sprite.setTexture(m_texture_unavailable);
@@ -45,8 +49,10 @@ public:
 
 	bool isAvailable() { return m_item->CanUse(); }
 
-
+	// Обновляет состояние кнопки при изменении количества предмета
 	void Update() {
+
+		// Состояние обновляется только в том случае, если оно изменилось
 		if (!isAvailable() && m_is_available) {
 			text.setFillColor(m_color_unavailable);
 			sprite.setTexture(m_texture_unavailable);
