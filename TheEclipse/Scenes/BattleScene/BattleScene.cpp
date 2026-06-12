@@ -134,7 +134,6 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
         AddDrawableNEW(&m_box, RenderLayer::DECORATION);
         AddDrawableNEW(&box2, RenderLayer::DECORATION);
 
-        // Отрисовка при ходе Игрока
         if (m_current_phase == BattlePhase::PLAYER_TURN) {
 
             sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
@@ -149,7 +148,6 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
                 else m_battle_buttons[i]->SetNonChosen();
             }
 
-            // Отрисовка в зависимости от состояния меню
             switch (m_menu_state) {
 
             case MenuState::STATUS: {
@@ -293,7 +291,6 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
     return m_battle_enemy_arr.size() == 0; // Победа, если все враги мертвы
 }
 
-// Конструктор боевой сцены
 BattleScene::BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player) : 
     Scene("Битва!"), 
     m_enemy_count(enemy_count), 
@@ -655,7 +652,6 @@ void BattleScene::UpdateTurnQueue() {
                     break;
                 }
 
-                // Переключение фазы в зависимости от типа сущности
                 if (!isPlayer && m_active_unit != nullptr) {
                     m_current_phase = BattlePhase::ENEMY_TURN;
                     ExecuteEnemyAI(dynamic_cast<BattleSceneEnemy*>(m_active_unit));
