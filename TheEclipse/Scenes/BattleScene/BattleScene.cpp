@@ -53,9 +53,10 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
     // Основной игровой цикл
     while (window.isOpen() && !toClose) {
-
-        UpdateTurnQueue();
-        UpdateEnemiesStatus();        
+        if (!isAfterAnimationNeeded) {
+            UpdateTurnQueue();
+            UpdateEnemiesStatus();
+        }
 
         // Обработка ввода
         while (const std::optional event = window.pollEvent()) {
