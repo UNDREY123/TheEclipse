@@ -9,7 +9,6 @@ class PlayerController {
   static PlayerController* controller;
 
  public:
-
   PlayerController(PlayerController const&) = delete;
   void operator=(PlayerController const&) = delete;
   ~PlayerController();

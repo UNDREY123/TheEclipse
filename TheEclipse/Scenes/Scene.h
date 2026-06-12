@@ -1,31 +1,31 @@
 ﻿#pragma once
-#include <string>
 #include <iostream>
-#include <optional>
 #include <map>
+#include <optional>
+#include <string>
 
 #include "../UIElements/Button.h"
 #include "MainGame/Enemy.h"
 #include "MainGame/Wall.h"
 
 enum class RenderLayer : size_t {
-    BACKGROUND = 0,
-    DECORATION,
-    CHARACTERS,
-    ENEMIES,
-    EFFECTS,
-    UI, 
-    DAMAGE_NUMBER,
-    COUNT   
+  BACKGROUND = 0,
+  DECORATION,
+  CHARACTERS,
+  ENEMIES,
+  EFFECTS,
+  UI,
+  DAMAGE_NUMBER,
+  COUNT
 };
 
 class Camera;
 
 class Scene {
-
  protected:
-
-  std::array<std::vector<sf::Drawable*>, static_cast<size_t>(RenderLayer::COUNT)> m_layers;
+  std::array<std::vector<sf::Drawable*>,
+             static_cast<size_t>(RenderLayer::COUNT)>
+      m_layers;
 
   std::string scene_name;
   std::vector<Enemy*> enemies;
@@ -59,50 +59,46 @@ class Scene {
   void AddEnemy(Enemy* enemy);
 
   void AddButton(const sf::Texture& texture_button_non_chosen,
-      const sf::Texture& texture_button_chosen,
-      const sf::Vector2f& start_pos,
-      std::string new_name,
-      sf::String text1,
-      const sf::Font& font1,
-      sf::Color color1,
-      sf::Color color2,
-      int s,
-      sf::Vector2f offset = sf::Vector2f(0, 0));
+                 const sf::Texture& texture_button_chosen,
+                 const sf::Vector2f& start_pos, std::string new_name,
+                 sf::String text1, const sf::Font& font1, sf::Color color1,
+                 sf::Color color2, int s,
+                 sf::Vector2f offset = sf::Vector2f(0, 0));
 
   void UpdateEnemies();
-    
+
   Camera* getCameraPtr();
 
   void SceneTransitionAnimationBefore(sf::RenderWindow& window,
-                                      sf::Vector2f pos = sf::Vector2f(0.f,0.f), int is = 0);
+                                      sf::Vector2f pos = sf::Vector2f(0.f, 0.f),
+                                      int is = 0);
   void SceneTransitionAnimationAfter(sf::RenderWindow& window,
-                                     sf::Vector2f pos = sf::Vector2f(0.f, 0.f), int is = 0);
-  void DrawWindow(sf::RenderWindow& window);
+                                     sf::Vector2f pos = sf::Vector2f(0.f, 0.f),
+                                     int is = 0);
 
   float getElapsedTime() {
-      sf::Time deltaTime = m_clock.restart();
+    sf::Time deltaTime = m_clock.restart();
 
-      // Преобразуем во float для сохранения точности
-      float timeInMicroseconds = static_cast<float>(deltaTime.asMicroseconds());
+    // Преобразуем во float для сохранения точности
+    float timeInMicroseconds = static_cast<float>(deltaTime.asMicroseconds());
 
-      // Ограничение кадра
-      if (timeInMicroseconds > 33333.f) {
-          timeInMicroseconds = 33333.f;
-      }
+    // Ограничение кадра
+    if (timeInMicroseconds > 33333.f) {
+      timeInMicroseconds = 33333.f;
+    }
 
-      // Возвращаем ваше игровое deltaTime
-      return timeInMicroseconds / 300.f;
+    // Возвращаем ваше игровое deltaTime
+    return timeInMicroseconds / 300.f;
   }
 
-    void UpdateScene(CollisionController* collisionController);
+  void UpdateScene(CollisionController* collisionController);
 
   void ClearScene(CollisionController* collisionController, Player* player);
 
-
   void setWindow(sf::RenderWindow* win) { m_window = win; }
 
-  sf::Vector2u getWindowSize() { 
-      if(m_window) return m_window->getSize(); 
-      return sf::Vector2u(0, 0);
+  sf::Vector2u getWindowSize() {
+    if (m_window) return m_window->getSize();
+    return sf::Vector2u(0, 0);
   }
 };

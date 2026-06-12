@@ -8,5 +8,5 @@ class MainGame : public Scene {
   void StartScene(sf::RenderWindow& window,
                   CollisionController* collisionController, Player* player);
   void SecondScene(sf::RenderWindow& window,
-                  CollisionController* collisionController, Player* player);
+                   CollisionController* collisionController, Player* player);
 };

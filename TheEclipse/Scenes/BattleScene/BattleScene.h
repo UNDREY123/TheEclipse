@@ -1,110 +1,106 @@
 ﻿#pragma once
+#include "../../NameSpaces/Fonts.h"
+#include "../../UIElements/FloatingText.h"
+#include "../../UIElements/ItemButton.h"
+#include "../../UIElements/SkillButton.h"
 #include "../Scene.h"
 #include "BattleSceneEnemyCreator.h"
 #include "BattleScenePlayer.h"
-#include "../../NameSpaces/Fonts.h"
-#include "../../UIElements/SkillButton.h"
-#include "../../UIElements/ItemButton.h"
-#include "../../UIElements/FloatingText.h"
 
 // Состояние меню боя
-enum class MenuState {
-    STATUS,
-    ATTACK,
-    SKILLS,
-    ITEMS,
-    RUN
-};
+enum class MenuState { STATUS, ATTACK, SKILLS, ITEMS, RUN };
 enum class BattlePhase {
-    TICKING, // Подсчёт времени до следующего хода
-    PLAYER_TURN,
-    ENEMY_TURN,
-    ANIMATION
+  TICKING,  // Подсчёт времени до следующего хода
+  PLAYER_TURN,
+  ENEMY_TURN,
+  ANIMATION
 };
 
 // Класс боевой сцены
-// Управляет всем процессом боя: очередью ходов, действиями игрока и врагов, анимациями
+// Управляет всем процессом боя: очередью ходов, действиями игрока и врагов,
+// анимациями
 class BattleScene : public Scene {
-private:
-    std::vector<BattleSceneEnemy*> m_battle_enemy_arr;
-    int m_enemy_count = 0;
-    int m_level = 1;
+ private:
+  std::vector<BattleSceneEnemy*> m_battle_enemy_arr;
+  int m_enemy_count = 0;
+  int m_level = 1;
 
-    float m_exp_reward = 0.f; // Опыт за победу
+  float m_exp_reward = 0.f;  // Опыт за победу
 
-    BattleSceneEnemyType m_enemy_type;
+  BattleSceneEnemyType m_enemy_type;
 
-    std::vector<BattleButton*> m_battle_buttons;
+  std::vector<BattleButton*> m_battle_buttons;
 
-    BattleScenePlayer* m_player = nullptr;
+  BattleScenePlayer* m_player = nullptr;
 
-    std::vector<BattleSceneCharacter*> m_turn_queue; // Очередь ходов
+  std::vector<BattleSceneCharacter*> m_turn_queue;  // Очередь ходов
 
-    BattleSceneCharacter* m_active_unit = nullptr;
+  BattleSceneCharacter* m_active_unit = nullptr;
 
-    BattlePhase m_current_phase = BattlePhase::TICKING;
-    MenuState m_menu_state = MenuState::STATUS;
+  BattlePhase m_current_phase = BattlePhase::TICKING;
+  MenuState m_menu_state = MenuState::STATUS;
 
-    // Выбранные действия
-    Skill* m_selected_skill = nullptr;
-    Item* m_selected_item = nullptr;
+  // Выбранные действия
+  Skill* m_selected_skill = nullptr;
+  Item* m_selected_item = nullptr;
 
-    std::vector<SkillButton*> m_skill_buttons;
+  std::vector<SkillButton*> m_skill_buttons;
 
-    std::vector<ItemButton*> m_items_buttons;
+  std::vector<ItemButton*> m_items_buttons;
 
-    std::vector<FloatingText*> m_floating_texts;
+  std::vector<FloatingText*> m_floating_texts;
 
-    sf::Text m_main_text;
-    sf::Sprite m_box;
-public:
-    BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player);
+  sf::Text m_main_text;
+  sf::Sprite m_box;
 
-    // Создаёт вылетающий текст в точке pos
-    void SpawnFloatingText(sf::String value, sf::Vector2f pos, sf::Color color);
+ public:
+  BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player);
 
-    void AddBattleEnemy();
+  // Создаёт вылетающий текст в точке pos
+  void SpawnFloatingText(sf::String value, sf::Vector2f pos, sf::Color color);
 
-    // Основной игровой цикл боя
-    bool GameLoop(sf::RenderWindow& window);
+  void AddBattleEnemy();
 
-    // Обновляет позиции всех врагов на сцене
-    void UpdateEnemyPosition();
+  // Основной игровой цикл боя
+  bool GameLoop(sf::RenderWindow& window);
 
-    void DeleteEnemy(BattleSceneEnemy* enemy);
+  // Обновляет позиции всех врагов на сцене
+  void UpdateEnemyPosition();
 
-    void UpdateEnemiesStatus();
+  void DeleteEnemy(BattleSceneEnemy* enemy);
 
-    void InitializeMainButtons();
+  void UpdateEnemiesStatus();
 
-    // Обновляет очередь ходов (пересчёт скоростей)
-    void UpdateTurnQueue();
+  void InitializeMainButtons();
 
-    void EndActiveTurn();
+  // Обновляет очередь ходов (пересчёт скоростей)
+  void UpdateTurnQueue();
 
-    void ResetBattleButtons(BattleButton* button = nullptr);
+  void EndActiveTurn();
 
-    // Создаёт сетку кнопок навыков
-    void CreateSkillsGrid(sf::Vector2f start);
+  void ResetBattleButtons(BattleButton* button = nullptr);
 
-    // Создаёт сетку кнопок предметов
-    void CreateItemsGrid(sf::Vector2f start);
+  // Создаёт сетку кнопок навыков
+  void CreateSkillsGrid(sf::Vector2f start);
 
-    // Выполняет ход врага
-    void ExecuteEnemyAI(BattleSceneEnemy* enemy);
+  // Создаёт сетку кнопок предметов
+  void CreateItemsGrid(sf::Vector2f start);
 
-    void ResetSkillButtons(SkillButton* pressedSkillButton = nullptr);
+  // Выполняет ход врага
+  void ExecuteEnemyAI(BattleSceneEnemy* enemy);
 
-    void ResetItemButtons(ItemButton* pressedItemButton = nullptr);
+  void ResetSkillButtons(SkillButton* pressedSkillButton = nullptr);
 
-    // Отрисовывает выделение врагов при выборе цели
-    void DrawEnemiesSelect(sf::Vector2f mousePos);
+  void ResetItemButtons(ItemButton* pressedItemButton = nullptr);
 
-    // Проигрывает анимацию встряски при попадании по цели
-    void PlayHitShakeAnimation(BattleSceneCharacter* target);
+  // Отрисовывает выделение врагов при выборе цели
+  void DrawEnemiesSelect(sf::Vector2f mousePos);
 
-    // Проигрывает анимацию атаки врага
-    void PlayEnemyAttackAnimation(BattleSceneCharacter* attacker);
+  // Проигрывает анимацию встряски при попадании по цели
+  void PlayHitShakeAnimation(BattleSceneCharacter* target);
 
-    void PrintPlayerHPMP();
+  // Проигрывает анимацию атаки врага
+  void PlayEnemyAttackAnimation(BattleSceneCharacter* attacker);
+
+  void PrintPlayerHPMP();
 };

@@ -1,233 +1,70 @@
-﻿  MainGame.cpp
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:             T=unsigned int
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         ]
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         and
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,81): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:             T=unsigned int
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         ]
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         and
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(36,55): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,110): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,110): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,110): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,110): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,110): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,86): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,86): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,86): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,86): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,86): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,58): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,58): warning C4244:         with
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,58): warning C4244:         [
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,58): warning C4244:             T=float
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(39,58): warning C4244:         ]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(54,44): warning C4244: =: преобразование "int" в "float", возможна потеря данных
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(85,27): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(87,26): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(89,33): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(91,37): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(93,34): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(96,38): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(98,42): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(100,39): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(103,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(105,40): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(107,37): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(110,35): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(112,39): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(114,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(117,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(119,40): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(121,37): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(124,35): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(126,39): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(128,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(131,33): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(133,37): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(135,34): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(143,33): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(145,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(147,35): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(149,35): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(152,31): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(153,26): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(154,28): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(155,26): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(156,29): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(157,24): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(158,24): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(159,21): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(161,32): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(162,41): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(165,25): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(167,43): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(169,39): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(172,32): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(174,27): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(175,36): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(178,31): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(179,40): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(182,38): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(184,26): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(185,27): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(188,41): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(190,39): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(192,41): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(194,42): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(199,40): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(201,38): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(203,40): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\NameSpaces\Textures.h(205,41): warning C4834: удаление возвращаемого значения функции с атрибутом [[nodiscard]]
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\BattleScene\BattleSceneCharacter.h(3,10): warning C4067: непредвиденные лексемы за директивой препроцессора, требуется newline
-  (компиляция исходного файла "Scenes/MainGame/MainGame.cpp")
-  
-C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\Scenes\MainGame\MainGame.cpp(93,20): warning C4244: инициализация: преобразование "int64_t" в "float", возможна потеря данных
+﻿  BattleScenePlayer.cpp
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\BattleScene\BattleSceneCharacter.h(6,10): warning C4067: непредвиденные лексемы за директивой препроцессора, требуется newline
+  (компиляция исходного файла "Scenes/BattleScene/BattleScenePlayer.cpp")
+  
+  Camera.cpp
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\BattleScene\BattleSceneCharacter.h(6,10): warning C4067: непредвиденные лексемы за директивой препроцессора, требуется newline
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:             T=unsigned int
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         ]
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         and
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,68): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244: аргумент: преобразование "T" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:             T=unsigned int
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         ]
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         and
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(35,42): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(38,70): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(37,70): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(37,70): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(37,70): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(37,70): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(37,70): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,71): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,71): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,71): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,71): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,71): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,43): warning C4244: аргумент: преобразование "double" в "T", возможна потеря данных
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,43): warning C4244:         with
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,43): warning C4244:         [
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,43): warning C4244:             T=float
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(40,43): warning C4244:         ]
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\Scenes\MainGame\Character.h(55,44): warning C4244: =: преобразование "int" в "float", возможна потеря данных
+  (компиляция исходного файла "UIElements/Camera.cpp")
+  
+  Wall.cpp
+  Создание кода...
 BattleSceneCharacter.obj : warning LNK4075: не учитывается "/EDITANDCONTINUE" из-за спецификации "/INCREMENTAL:NO"
 TheEclipse\x64\Debug\BattleSceneEnemy.obj : warning LNK4042: объект указан более одного раза; лишние не учитываются
 TheEclipse\x64\Debug\BattleScene.obj : warning LNK4042: объект указан более одного раза; лишние не учитываются
 LINK : warning LNK4098: библиотека по умолчанию "MSVCRT" конфликтует с использованием других библиотек; используйте /NODEFAULTLIB:library
-  TheEclipse.vcxproj -> C:\Users\Пользователь\source\repos\TheEclipse\TheEclipse\x64\Debug\TheEclipse.exe
+  TheEclipse.vcxproj -> C:\Users\Admin\Source\Repos\TheEclipse\TheEclipse\x64\Debug\TheEclipse.exe
   "pwsh.exe" не является внутренней или внешней
   командой, исполняемой программой или пакетным файлом.

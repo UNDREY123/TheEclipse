@@ -1,9 +1,10 @@
-﻿#include "Scenes/MainMenu/MainMenu.h"
-#include "NameSpaces/Textures.h"
-#include <Windows.h>
+﻿#include <Windows.h>
+
+#include "NameSpaces/Conditions.h"
 #include "NameSpaces/Fonts.h"
 #include "NameSpaces/Skills.h"
-#include "NameSpaces/Conditions.h"
+#include "NameSpaces/Textures.h"
+#include "Scenes/MainMenu/MainMenu.h"
 
 int main() {
     setlocale(LC_ALL, "Russian");

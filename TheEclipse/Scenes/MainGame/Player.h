@@ -2,9 +2,9 @@
 #include <string>
 #include <unordered_map>
 
+#include "../BattleScene/BattleScenePlayer.h"
 #include "../Scene.h"
 #include "Character.h"
-#include "../BattleScene/BattleScenePlayer.h"
 
 class PlayerController;
 class MainGame;
@@ -13,8 +13,6 @@ enum class State { IDLE, WALK, RUN };
 
 class Player : public Character {
  private:
-
-  
   int m_current_frame;
   float delta_time;
   State m_state = State::IDLE;
@@ -22,7 +20,6 @@ class Player : public Character {
   BattleScenePlayer* m_battle_player;
   MainGame* m_scene;
   sf::RenderWindow* m_window;
-
 
  public:
   Player() = delete;
@@ -34,7 +31,6 @@ class Player : public Character {
   ~Player();
 
   Direction m_last_state = Direction::DOWN;
-
 
   void Update(float time) override;
   std::vector<std::string> checkInteraction(CollisionController* collisionCtrl,

@@ -16,7 +16,7 @@ enum class EnemyState { IDLE,WANDER,CHASE };
 class Enemy : public Character {
 private:
     int m_current_frame = 0;
-    int m_frames_count = 5;
+    int m_frames_count = 4;
     float delta_time = 0;
     float m_idle_time = 100.f;
     EnemyState m_enemy_state = EnemyState::WANDER;

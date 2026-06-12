@@ -1,13 +1,12 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+
 #include "CollisionController.h"
 
-enum class Direction : char {
-  UP, DOWN, LEFT, RIGHT
-};
+enum class Direction : char { UP, DOWN, LEFT, RIGHT };
 
 class Character {
-private:
+ private:
   std::string m_name;
   int m_frames_count;
   float m_health;
@@ -16,14 +15,14 @@ private:
   float m_friction = 0.98f;
   float m_speed_real = m_speed;
   sf::Vector2f m_size;
-  sf::Vector2f m_pos;	
-  sf::Vector2f m_velocity{ 0.f, 0.f };
+  sf::Vector2f m_pos;
+  sf::Vector2f m_velocity{0.f, 0.f};
   sf::Sprite m_sprite;
   sf::RectangleShape m_hitbox;
   Direction m_direction = Direction::DOWN;
   CollisionController* m_col_controller = nullptr;
 
-public:
+ public:
   Character(sf::Texture& texture, int frames_count, sf::Vector2f starting_pos,
             float health, CollisionController* controller, std::string name)
       : m_sprite(texture),
@@ -31,12 +30,14 @@ public:
         m_health(health),
         m_col_controller(controller),
         m_frames_count(frames_count),
-        m_name(name)
-        {
-    m_hitbox.setSize(sf::Vector2f(texture.getSize().x - 40, texture.getSize().y - 10));
+        m_name(name) {
+    m_hitbox.setSize(
+        sf::Vector2f(texture.getSize().x - 40, texture.getSize().y - 10));
     m_hitbox.setFillColor(sf::Color(255, 255, 0, 50));
-    m_sprite.setOrigin(sf::Vector2f(m_sprite.getLocalBounds().size.x / 2.0, m_sprite.getLocalBounds().size.y / 2.0));
-    m_hitbox.setOrigin(sf::Vector2f(m_hitbox.getSize().x / 2.0, m_hitbox.getSize().y / 2.0));
+    m_sprite.setOrigin(sf::Vector2f(m_sprite.getLocalBounds().size.x / 2.0,
+                                    m_sprite.getLocalBounds().size.y / 2.0));
+    m_hitbox.setOrigin(
+        sf::Vector2f(m_hitbox.getSize().x / 2.0, m_hitbox.getSize().y / 2.0));
     m_hitbox.setPosition(m_sprite.getPosition());
   };
   virtual ~Character();
