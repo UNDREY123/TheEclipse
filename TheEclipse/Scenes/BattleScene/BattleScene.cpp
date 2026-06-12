@@ -13,7 +13,7 @@
 bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
     // Если игрок мёртв до начала боя - сразу поражение
-    if ( !m_player && m_player->getRealHP() <= 0.f) return 0;
+    if ( !m_player || m_player->getRealHP() <= 0.f) return 0;
 
     sf::Vector2u windowSize = window.getSize();
 
@@ -332,7 +332,7 @@ BattleScene::BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* pla
     // Инициализация скорости всех сущностей
     for (BattleSceneCharacter* unit : m_turn_queue) {
         if (unit != nullptr) {
-            unit->setSpeedLeft(1000.f);
+            unit->setSpeedLeft(100000.f);
         }
     }
 
@@ -649,7 +649,7 @@ void BattleScene::UpdateTurnQueue() {
 
                 // Если сущность умерла от DoT - пропуск хода
                 if (m_active_unit->isDead() && m_active_unit != m_player) {
-                    m_active_unit->setSpeedLeft(1000.f);
+                    m_active_unit->setSpeedLeft(100000.f);
                     ClearLayer(RenderLayer::DAMAGE_NUMBER);
                     m_active_unit = nullptr;
                     break;
@@ -671,8 +671,9 @@ void BattleScene::UpdateTurnQueue() {
 }
 
 void BattleScene::EndActiveTurn() {
+
     if (m_active_unit != nullptr) {
-        m_active_unit->setSpeedLeft(1000.f); // Сбрасывание скорости для следующего хода
+        m_active_unit->setSpeedLeft(100000.f); // Сбрасывание скорости для следующего хода
     }
 
     m_active_unit = nullptr;

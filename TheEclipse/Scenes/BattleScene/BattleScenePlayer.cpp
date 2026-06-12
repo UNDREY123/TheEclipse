@@ -36,14 +36,8 @@ void BattleScenePlayer::LevelUP() {
 	// Нельзя повысить уровень, если не хватает опыта или достигнут максимальный уровень
 	if (!CanLevelUp()) return;
 
-	if (m_level >= 99) {
-		m_current_exp = 0;
-		m_exp_to_next_lvl = 99999;
-		return;
-	}
-
 	// Повышаем уровень несколько раз подряд, если опыта хватает
-	while (CanLevelUp()) {
+	while (CanLevelUp() && m_level < 99) {
 
 		m_max_health += 20.f;
 		m_real_health = m_max_health; // Полное лечение при повышении уровня
@@ -59,13 +53,19 @@ void BattleScenePlayer::LevelUP() {
 
 		m_base_agility += 10.f;
 
-		m_base_crit_chance += 0.05f;
+
+		m_base_crit_chance = std::min(0.95f, m_base_crit_chance + 0.05f);
 		m_base_crit_dmg += 0.1f;
 
 		m_level++;
 
 		m_current_exp -= m_exp_to_next_lvl;
 		m_exp_to_next_lvl += 100;
+	}
+
+	if (m_level >= 99) {
+		m_current_exp = 0;
+		m_exp_to_next_lvl = 99999;
 	}
 
 }
