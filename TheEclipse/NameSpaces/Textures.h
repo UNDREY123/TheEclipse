@@ -81,6 +81,12 @@ inline std::array<sf::Texture, 4> slime_textures_right;
 
 inline sf::Texture player_mini;
 
+static void load_texture(sf::Texture& texture, const std::string& path) {
+    if (!texture.loadFromFile(path)) {
+        throw std::runtime_error("Error: file " + path + " not find.");
+    }
+}
+
 static void setTextures() {
   player_mini.loadFromFile("sprites/character/player_mini.png");
 
