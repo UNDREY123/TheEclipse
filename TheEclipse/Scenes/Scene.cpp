@@ -1,6 +1,6 @@
 ﻿#include "Scene.h"
 #include "../UIElements/Camera.h"
-#include "../../NameSpaces/Textures.h"
+#include "../NameSpaces/Textures.h"
 
 sf::Texture& Scene::get_texture_by_name(std::string name) {
   if (name == "enemy_start")
