@@ -24,6 +24,8 @@ void Button::SetChosen() {
 	if (!isChosen) { 
 		text.setFillColor(color_chosen);
 		sprite.setTexture(texture_chosen); 
+		sprite.setOrigin(sf::Vector2f(texture_chosen.getSize().x / 2, texture_chosen.getSize().y / 2));
+		bounds = sprite.getGlobalBounds();
 		isChosen = true;
 	}
 }
@@ -32,6 +34,8 @@ void Button::SetNonChosen() {
 	if (isChosen) {
 		text.setFillColor(color_non_chosen);
 		sprite.setTexture(texture_non_chosen);
+		sprite.setOrigin(sf::Vector2f(texture_non_chosen.getSize().x / 2, texture_non_chosen.getSize().y / 2));
+		bounds = sprite.getGlobalBounds();
 		isChosen = false;
 	}
 }
