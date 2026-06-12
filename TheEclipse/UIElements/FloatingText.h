@@ -34,7 +34,6 @@ public:
         m_life_clock.restart(); // Запускаем таймер жизни
     }
 
-    // Обновление состояние текста
     bool Update() {
 
         float elapsedSeconds = m_life_clock.getElapsedTime().asSeconds();
