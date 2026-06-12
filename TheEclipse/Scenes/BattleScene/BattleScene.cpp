@@ -155,9 +155,7 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
                 if (m_player != nullptr) {
 
-                    // Отображение статуса игрока
-                    m_player->setMiniSpritePosition(sf::Vector2f(windowSize.x - (m_box.getGlobalBounds().size.x / 2)*1.8, windowSize.y - box2.getGlobalBounds().size.y / 2));
-                    AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
+                    // Отображение статуса игрока                
 
                     PrintPlayerHPMP();
                 }
@@ -1085,6 +1083,10 @@ void BattleScene::PlayEnemyAttackAnimation(BattleSceneCharacter* attacker) {
 void BattleScene::PrintPlayerHPMP() {
     DeleteDrawableNEW(&m_main_text, RenderLayer::UI);
     sf::String sfName(m_player->getName(), std::locale(""));
+
+    m_player->setMiniSpritePosition(sf::Vector2f(getWindowSize().x - (m_box.getGlobalBounds().size.x / 2) * 1.8, getWindowSize().y - m_box.getGlobalBounds().size.y / 2));
+    AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
+    
 
     std::wstring wName = sfName.toWideString();
 
