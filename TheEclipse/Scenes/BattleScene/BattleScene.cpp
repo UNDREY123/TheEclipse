@@ -66,8 +66,10 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
     // Основной игровой цикл
     while (window.isOpen() && !toClose) {
 
-        UpdateTurnQueue();
-        UpdateEnemiesStatus();        
+        if (!isAfterAnimationNeeded) {
+            UpdateTurnQueue();
+            UpdateEnemiesStatus();
+        }
 
     // Обработка ввода
     while (const std::optional event = window.pollEvent()) {
@@ -147,6 +149,7 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
         // Отрисовка при ходе Игрока
         if (m_current_phase == BattlePhase::PLAYER_TURN) {
+            sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
       // Обновление состояния кнопок (подсветка при наведении)
       for (size_t i = 0; i < m_battle_buttons.size(); ++i) {
@@ -166,9 +169,7 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
                 if (m_player != nullptr) {
 
-                    // Отображение статуса игрока
-                    m_player->setMiniSpritePosition(sf::Vector2f(windowSize.x - (m_box.getGlobalBounds().size.x / 2)*1.8, windowSize.y - box2.getGlobalBounds().size.y / 2));
-                    AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
+            // Отображение статуса игрока                  
 
             PrintPlayerHPMP();
           }
@@ -1169,6 +1170,9 @@ void BattleScene::PlayEnemyAttackAnimation(BattleSceneCharacter* attacker) {
 
 // Вывод мнформации об Игроке
 void BattleScene::PrintPlayerHPMP() {
+  m_player->setMiniSpritePosition(sf::Vector2f(getWindowSize().x - 
+      (m_box.getGlobalBounds().size.x / 2) * 1.8, getWindowSize().y - m_box.getGlobalBounds().size.y / 2));
+  AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
   DeleteDrawableNEW(&m_main_text, RenderLayer::UI);
   sf::String sfName(m_player->getName(), std::locale(""));
 

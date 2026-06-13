@@ -67,6 +67,11 @@ void BattleScenePlayer::LevelUP() {
 		m_exp_to_next_lvl += 100;
 	}
 
+    if (m_level >= 99) {
+        m_current_exp = 0;
+        m_exp_to_next_lvl = 99999;
+    }
+
 }
 
 void BattleScenePlayer::AddItemToChosen(Item* item) {
