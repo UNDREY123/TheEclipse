@@ -15,13 +15,14 @@ Player::Player(sf::Texture& texture, int frames_count, sf::Vector2f start_pos,
 
   // Связываем игрока с синглтоном контроллера ввода
   m_controller = PlayerController::getPlayerController();
-  m_battle_player = new BattleScenePlayer("Игрок", "Player", 100.f,100.f,50.f,50.f,20.f,100.f,100.f,20.f,20.f,0.10f,1.2f,1,sf::Vector2f(0.f,0.f),textures::player_mini,100,0);
+  m_battle_player = new BattleScenePlayer(
+      "Игрок", "Player", 100.f, 100.f, 50.f, 50.f, 20.f, 100.f, 100.f, 20.f,
+      20.f, 0.10f, 1.2f, 1, sf::Vector2f(0.f, 0.f), textures::player_mini, 100,
+      0);
 }
 
 // Деструктор класса
-Player::~Player() {
-  delete m_battle_player;
-}
+Player::~Player() { delete m_battle_player; }
 
 // Проверка взаимодействия с объектами перед игроком (создание невидимого
 // сенсора)

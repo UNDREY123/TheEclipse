@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../Scenes/BattleScene/BattleSceneItems.h"
 #include "../NameSpaces/Conditions.h"
+#include "../Scenes/BattleScene/BattleSceneItems.h"
 
 namespace items {
 

@@ -12,9 +12,8 @@
 // Управляет всем процессом боя: отрисовкой, вводом пользователя, фазами боя
 // return true - победа, false - поражение
 bool BattleScene::GameLoop(sf::RenderWindow& window) {
-
-    // Если игрок мёртв до начала боя - сразу поражение
-    if ( !m_player || m_player->getRealHP() <= 0.f) return 0;
+  // Если игрок мёртв до начала боя - сразу поражение
+  if (!m_player || m_player->getRealHP() <= 0.f) return 0;
 
   sf::Vector2u windowSize = window.getSize();
 
@@ -63,13 +62,12 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 
   sf::Clock clock;
 
-    // Основной игровой цикл
-    while (window.isOpen() && !toClose) {
-
-        if (!isAfterAnimationNeeded) {
-            UpdateTurnQueue();
-            UpdateEnemiesStatus();
-        }
+  // Основной игровой цикл
+  while (window.isOpen() && !toClose) {
+    if (!isAfterAnimationNeeded) {
+      UpdateTurnQueue();
+      UpdateEnemiesStatus();
+    }
 
     // Обработка ввода
     while (const std::optional event = window.pollEvent()) {
@@ -147,9 +145,10 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
     AddDrawableNEW(&m_box, RenderLayer::DECORATION);
     AddDrawableNEW(&box2, RenderLayer::DECORATION);
 
-        // Отрисовка при ходе Игрока
-        if (m_current_phase == BattlePhase::PLAYER_TURN) {
-            sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+    // Отрисовка при ходе Игрока
+    if (m_current_phase == BattlePhase::PLAYER_TURN) {
+      sf::Vector2f mousePos =
+          window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
       // Обновление состояния кнопок (подсветка при наведении)
       for (size_t i = 0; i < m_battle_buttons.size(); ++i) {
@@ -162,14 +161,11 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
           m_battle_buttons[i]->SetNonChosen();
       }
 
-            // Отрисовка в зависимости от состояния меню
-            switch (m_menu_state) {
-
-            case MenuState::STATUS: {
-
-                if (m_player != nullptr) {
-
-            // Отображение статуса игрока                  
+      // Отрисовка в зависимости от состояния меню
+      switch (m_menu_state) {
+        case MenuState::STATUS: {
+          if (m_player != nullptr) {
+            // Отображение статуса игрока
 
             PrintPlayerHPMP();
           }
@@ -315,14 +311,15 @@ bool BattleScene::GameLoop(sf::RenderWindow& window) {
 }
 
 // Конструктор боевой сцены
-BattleScene::BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* player) : 
-    Scene("Битва!"), 
-    m_enemy_count(enemy_count), 
-    m_level(1), m_player(player),
-    m_main_text(fonts::pixel_font), 
-    m_box(textures::battle_box) {
-
-    switch (enemy_type) {
+BattleScene::BattleScene(int enemy_count, int enemy_type,
+                         BattleScenePlayer* player)
+    : Scene("Битва!"),
+      m_enemy_count(enemy_count),
+      m_level(1),
+      m_player(player),
+      m_main_text(fonts::pixel_font),
+      m_box(textures::battle_box) {
+  switch (enemy_type) {
     case 1:
       m_enemy_type = BattleSceneEnemyType::SLIME;
       break;
@@ -350,12 +347,12 @@ BattleScene::BattleScene(int enemy_count, int enemy_type, BattleScenePlayer* pla
     }
   }
 
-    // Инициализация скорости всех сущностей
-    for (BattleSceneCharacter* unit : m_turn_queue) {
-        if (unit != nullptr) {
-            unit->setSpeedLeft(1000.f);
-        }
+  // Инициализация скорости всех сущностей
+  for (BattleSceneCharacter* unit : m_turn_queue) {
+    if (unit != nullptr) {
+      unit->setSpeedLeft(1000.f);
     }
+  }
 
   m_main_text.setFillColor(sf::Color::White);
   m_main_text.setCharacterSize(24);
@@ -694,18 +691,18 @@ void BattleScene::UpdateTurnQueue() {
                             m_active_unit->getMainSpritePosition(),
                             sf::Color::Magenta);
 
-                // Если сущность умерла от DoT - пропуск хода
-                if (m_active_unit->isDead() && m_active_unit != m_player) {
-                    m_active_unit->setSpeedLeft(1000.f);
-                    ClearLayer(RenderLayer::DAMAGE_NUMBER);
-                    m_active_unit = nullptr;
-                    break;
-                }
+        // Если сущность умерла от DoT - пропуск хода
+        if (m_active_unit->isDead() && m_active_unit != m_player) {
+          m_active_unit->setSpeedLeft(1000.f);
+          ClearLayer(RenderLayer::DAMAGE_NUMBER);
+          m_active_unit = nullptr;
+          break;
+        }
 
-                // Переключение фазы в зависимости от типа сущности
-                if (!isPlayer && m_active_unit != nullptr) {
-                    m_current_phase = BattlePhase::ENEMY_TURN;
-                    ExecuteEnemyAI(dynamic_cast<BattleSceneEnemy*>(m_active_unit));
+        // Переключение фазы в зависимости от типа сущности
+        if (!isPlayer && m_active_unit != nullptr) {
+          m_current_phase = BattlePhase::ENEMY_TURN;
+          ExecuteEnemyAI(dynamic_cast<BattleSceneEnemy*>(m_active_unit));
 
         } else {
           m_current_phase = BattlePhase::PLAYER_TURN;
@@ -717,9 +714,10 @@ void BattleScene::UpdateTurnQueue() {
 }
 
 void BattleScene::EndActiveTurn() {
-    if (m_active_unit != nullptr) {
-        m_active_unit->setSpeedLeft(1000.f); // Сбрасывание скорости для следующего хода
-    }
+  if (m_active_unit != nullptr) {
+    m_active_unit->setSpeedLeft(
+        1000.f);  // Сбрасывание скорости для следующего хода
+  }
 
   m_active_unit = nullptr;
   m_current_phase = BattlePhase::TICKING;
@@ -1170,13 +1168,14 @@ void BattleScene::PlayEnemyAttackAnimation(BattleSceneCharacter* attacker) {
 
 // Вывод мнформации об Игроке
 void BattleScene::PrintPlayerHPMP() {
-  m_player->setMiniSpritePosition(sf::Vector2f(getWindowSize().x - 
-      (m_box.getGlobalBounds().size.x / 2) * 1.8, getWindowSize().y - m_box.getGlobalBounds().size.y / 2));
+  m_player->setMiniSpritePosition(sf::Vector2f(
+      getWindowSize().x - (m_box.getGlobalBounds().size.x / 2) * 1.8,
+      getWindowSize().y - m_box.getGlobalBounds().size.y / 2));
   AddDrawableNEW(&m_player->getMiniSprite(), RenderLayer::UI);
   DeleteDrawableNEW(&m_main_text, RenderLayer::UI);
   sf::String sfName(m_player->getName(), std::locale(""));
 
-    std::wstring wName = sfName.toWideString();
+  std::wstring wName = sfName.toWideString();
 
   std::wstring rawHP;
   std::wstring rawMana;

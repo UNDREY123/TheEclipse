@@ -41,11 +41,10 @@ void BattleScenePlayer::LevelUP() {
   // уровень
   if (!CanLevelUp()) return;
 
-	// Повышаем уровень несколько раз подряд, если опыта хватает
-	while (CanLevelUp() && m_level < 99) {
-
-		m_max_health += 20.f;
-		m_real_health = m_max_health; // Полное лечение при повышении уровня
+  // Повышаем уровень несколько раз подряд, если опыта хватает
+  while (CanLevelUp() && m_level < 99) {
+    m_max_health += 20.f;
+    m_real_health = m_max_health;  // Полное лечение при повышении уровня
 
     m_max_mana += 10.f;
     m_real_mana = m_max_mana;  // Полное восстановление маны
@@ -58,20 +57,19 @@ void BattleScenePlayer::LevelUP() {
 
     m_base_agility += 10.f;
 
-		m_base_crit_chance += 0.05f;
-		m_base_crit_dmg += 0.1f;
+    m_base_crit_chance += 0.05f;
+    m_base_crit_dmg += 0.1f;
 
     m_level++;
 
-		m_current_exp -= m_exp_to_next_lvl;
-		m_exp_to_next_lvl += 100;
-	}
+    m_current_exp -= m_exp_to_next_lvl;
+    m_exp_to_next_lvl += 100;
+  }
 
-    if (m_level >= 99) {
-        m_current_exp = 0;
-        m_exp_to_next_lvl = 99999;
-    }
-
+  if (m_level >= 99) {
+    m_current_exp = 0;
+    m_exp_to_next_lvl = 99999;
+  }
 }
 
 void BattleScenePlayer::AddItemToChosen(Item* item) {

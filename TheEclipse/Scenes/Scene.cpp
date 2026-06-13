@@ -1,6 +1,7 @@
 ﻿#include "Scene.h"
-#include "../UIElements/Camera.h"
+
 #include "../NameSpaces/Textures.h"
+#include "../UIElements/Camera.h"
 
 // Возвращает ссылку на текстуру по текстовому идентификатору
 sf::Texture& Scene::get_texture_by_name(std::string name) {
