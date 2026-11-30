@@ -86,6 +86,15 @@ RPG игра про борьбу с монстрами и поднятие ур�
 └── README.md
 ```
 
+## Роль KirillSuZobros в проекте
+Реализовал Класс сцен, боевую сцену, боевое поведение игрока и врагов, главное меню.
+
+## Пример вывода
+Главное меню
+<img width="1920" height="1127" alt="res2" src="https://github.com/user-attachments/assets/94bd0e75-88ff-42cf-9276-ff51d1ab3e1f" />
+Боевая сцена
+<img width="1920" height="1092" alt="res1" src="https://github.com/user-attachments/assets/182cd985-720d-460c-9f4f-afbb389bdbae" />
+
 ## Установка
 
 Скачайте все файлы, затем откройте папку "ИГРА ДЛЯ ЗАПУСКА" и запустите "TheEclipse.exe"
